@@ -304,13 +304,15 @@ function pen_render_settings_page() {
 		return;
 	}
 	$tab    = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'layout'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	$tab    = in_array( $tab, array( 'layout', 'colors', 'integrations' ), true ) ? $tab : 'layout';
+	$tab    = in_array( $tab, array( 'layout', 'colors', 'menus', 'display', 'integrations' ), true ) ? $tab : 'layout';
 	$group  = $tab;
 	$locked = pen_is_locked( $group );
 	$values = pen_site_settings();
 	$tabs   = array(
 		'layout' => __( 'Layout & Sidebars', 'pen' ),
-		'colors' => __( 'Colors', 'pen' ),
+		'colors'       => __( 'Colors', 'pen' ),
+		'menus'        => __( 'Menus', 'pen' ),
+		'display'      => __( 'Display', 'pen' ),
 		'integrations' => __( 'Integrations', 'pen' ),
 	);
 	?>
@@ -341,10 +343,20 @@ function pen_render_settings_page() {
 
 		<form method="post" action="options.php">
 			<?php
+			if ( 'menus' === $tab ) {
+				// Menus are their own option (pen_menus), saved by their own settings group.
+				settings_fields( 'pen_menus' );
+				pen_render_menus_tab();
+				submit_button();
+				echo '</form></div>';
+				return;
+			}
 			settings_fields( 'pen_settings' );
 			// Marks this save as one tab's fields, to merge with the other tabs' stored values.
 			echo '<input type="hidden" name="pen_settings[_tab]" value="' . esc_attr( $tab ) . '">';
-			if ( 'integrations' === $tab ) {
+			if ( 'display' === $tab ) {
+				pen_render_display_tab( $values );
+			} elseif ( 'integrations' === $tab ) {
 				pen_render_integrations( $values );
 			} elseif ( 'colors' === $tab ) {
 				echo $locked ? '' : '<p>' . esc_html__( 'Set the colors used across the site. Leave a color blank to use the default. You can also change colors with a live preview in the Customizer.', 'pen' ) . ' <a href="' . esc_url( admin_url( 'customize.php?autofocus[section]=pen_brand' ) ) . '">' . esc_html__( 'Open the Customizer', 'pen' ) . '</a></p>';
@@ -624,5 +636,178 @@ function pen_render_id_field( $name, $key, $values, $label, $options, $none_labe
 			<?php endif; ?>
 		</select>
 	</p>
+	<?php
+}
+
+/**
+ * Display tab: show/hide switches by area.
+ *
+ * @param array $values Saved values.
+ */
+function pen_render_display_tab( $values ) {
+	echo '<p>' . esc_html__( 'Turn parts of the theme on or off. Content for each part is edited in the Customizer.', 'pen' ) . ' <a href="' . esc_url( admin_url( 'customize.php?autofocus[panel]=pen_theme' ) ) . '">' . esc_html__( 'Open the Customizer', 'pen' ) . '</a></p>';
+	echo '<div class="pen-display">';
+	foreach ( pen_display_groups() as $group_key => $group ) {
+		echo '<fieldset class="pen-display__group"><legend>' . esc_html( $group[0] ) . '</legend>';
+		foreach ( $group[1] as $item => $def ) {
+			$key = 'show_' . $item;
+			$id  = 'pen-' . str_replace( '_', '-', $key );
+			$on  = pen_show( $item );
+			printf(
+				'<label class="pen-switch" for="%1$s"><input type="hidden" name="pen_settings[%2$s]" value="off"><input type="checkbox" role="switch" id="%1$s" name="pen_settings[%2$s]" value="on" %3$s><span class="pen-switch__track" aria-hidden="true"></span><span class="pen-switch__label">%4$s</span></label>',
+				esc_attr( $id ),
+				esc_attr( $key ),
+				checked( $on, true, false ),
+				esc_html( $def[0] )
+			);
+		}
+		echo '</fieldset>';
+	}
+	echo '</div>';
+}
+
+/**
+ * One editable menu list (rows of show / label / link / new tab).
+ *
+ * @param string $location Menu location.
+ * @param array  $items    Items.
+ */
+function pen_render_menu_rows( $location, $items ) {
+	$name = 'pen_menus[items_' . $location . ']';
+	?>
+	<table class="widefat pen-menu-table" data-name="<?php echo esc_attr( $name ); ?>">
+		<thead>
+			<tr>
+				<th scope="col" class="pen-menu-table__show"><?php esc_html_e( 'Show', 'pen' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Label', 'pen' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Link', 'pen' ); ?></th>
+				<th scope="col" class="pen-menu-table__tab"><?php esc_html_e( 'New tab', 'pen' ); ?></th>
+				<th scope="col" class="pen-menu-table__actions"><span class="screen-reader-text"><?php esc_html_e( 'Order and remove', 'pen' ); ?></span></th>
+			</tr>
+		</thead>
+		<tbody>
+			<?php foreach ( array_values( $items ) as $i => $item ) : ?>
+				<?php pen_render_menu_row( $name, $i, $item ); ?>
+			<?php endforeach; ?>
+		</tbody>
+	</table>
+	<template class="pen-menu-template"><?php pen_render_menu_row( $name, '__i__', array( 'label' => '', 'url' => '', 'new_tab' => false, 'show' => true ) ); ?></template>
+	<p><button type="button" class="button pen-menu-add"><?php esc_html_e( 'Add item', 'pen' ); ?></button></p>
+	<?php
+}
+
+/**
+ * One menu row.
+ *
+ * @param string     $name Input name prefix.
+ * @param int|string $i    Row index.
+ * @param array      $item Item.
+ */
+function pen_render_menu_row( $name, $i, $item ) {
+	$base = $name . '[' . $i . ']';
+	?>
+	<tr>
+		<td class="pen-menu-table__show"><input type="checkbox" name="<?php echo esc_attr( $base ); ?>[show]" value="1" <?php checked( ! empty( $item['show'] ) ); ?> aria-label="<?php esc_attr_e( 'Show this item', 'pen' ); ?>"></td>
+		<td><input type="text" class="widefat" name="<?php echo esc_attr( $base ); ?>[label]" value="<?php echo esc_attr( $item['label'] ); ?>" aria-label="<?php esc_attr_e( 'Label', 'pen' ); ?>"></td>
+		<td><input type="text" class="widefat" name="<?php echo esc_attr( $base ); ?>[url]" value="<?php echo esc_attr( $item['url'] ); ?>" list="pen-link-keywords" placeholder="find-a-class, /about/ or https://…" aria-label="<?php esc_attr_e( 'Link', 'pen' ); ?>"></td>
+		<td class="pen-menu-table__tab"><input type="checkbox" name="<?php echo esc_attr( $base ); ?>[new_tab]" value="1" <?php checked( ! empty( $item['new_tab'] ) ); ?> aria-label="<?php esc_attr_e( 'Open in a new tab', 'pen' ); ?>"></td>
+		<td class="pen-menu-table__actions">
+			<button type="button" class="button-link pen-menu-up" aria-label="<?php esc_attr_e( 'Move up', 'pen' ); ?>">&uarr;</button>
+			<button type="button" class="button-link pen-menu-down" aria-label="<?php esc_attr_e( 'Move down', 'pen' ); ?>">&darr;</button>
+			<button type="button" class="button-link button-link-delete pen-menu-remove" aria-label="<?php esc_attr_e( 'Remove', 'pen' ); ?>">&times;</button>
+		</td>
+	</tr>
+	<?php
+}
+
+/**
+ * Menus tab: Find a Class page, header button and the three menus.
+ */
+function pen_render_menus_tab() {
+	$menus    = pen_menus_option();
+	$detected = pen_detect_schedule_page();
+	$pages    = get_pages( array( 'sort_column' => 'post_title' ) );
+	?>
+	<datalist id="pen-link-keywords">
+		<?php foreach ( pen_link_keywords() as $keyword => $label ) : ?>
+			<option value="<?php echo esc_attr( $keyword ); ?>"><?php echo esc_html( $label ); ?></option>
+		<?php endforeach; ?>
+	</datalist>
+
+	<h2><?php esc_html_e( 'Find a Class', 'pen' ); ?></h2>
+	<table class="form-table" role="presentation">
+		<tbody>
+			<tr>
+				<th scope="row"><label for="pen-find-class-page"><?php esc_html_e( 'Find a Class page', 'pen' ); ?></label></th>
+				<td>
+					<select id="pen-find-class-page" name="pen_menus[find_class_page]">
+						<option value="0">
+							<?php
+							echo $detected
+								/* translators: %s: page title. */
+								? esc_html( sprintf( __( 'Automatic: %s (shows an Amelia schedule)', 'pen' ), get_the_title( $detected ) ) )
+								: esc_html__( 'Automatic: the theme\'s class list', 'pen' );
+							?>
+						</option>
+						<?php foreach ( $pages as $page ) : ?>
+							<option value="<?php echo esc_attr( $page->ID ); ?>" <?php selected( (int) $menus['find_class_page'], $page->ID ); ?>><?php echo esc_html( $page->post_title ); ?></option>
+						<?php endforeach; ?>
+					</select>
+					<p class="description"><?php esc_html_e( 'Every "Find a Class" link goes here: the header button, menus, the homepage buttons and anything else set to the find-a-class keyword. Automatic picks the page that shows your Amelia class schedule (an Amelia events shortcode or block), or the theme\'s own class list if there isn\'t one.', 'pen' ); ?></p>
+					<p class="description">
+						<?php
+						/* translators: %s: URL. */
+						printf( esc_html__( 'Currently: %s', 'pen' ), '<a href="' . esc_url( pen_find_class_url() ) . '" target="_blank" rel="noopener"><code>' . esc_html( pen_find_class_url() ) . '</code></a>' );
+						?>
+					</p>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<h2><?php esc_html_e( 'Header button', 'pen' ); ?></h2>
+	<table class="form-table" role="presentation">
+		<tbody>
+			<tr>
+				<th scope="row"><label for="pen-button-label"><?php esc_html_e( 'Label', 'pen' ); ?></label></th>
+				<td><input type="text" class="regular-text" id="pen-button-label" name="pen_menus[button_label]" value="<?php echo esc_attr( $menus['button_label'] ); ?>"><p class="description"><?php esc_html_e( 'Leave empty for no button.', 'pen' ); ?></p></td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="pen-button-url"><?php esc_html_e( 'Link', 'pen' ); ?></label></th>
+				<td><input type="text" class="regular-text" id="pen-button-url" name="pen_menus[button_url]" value="<?php echo esc_attr( $menus['button_url'] ); ?>" list="pen-link-keywords"></td>
+			</tr>
+		</tbody>
+	</table>
+
+	<?php foreach ( pen_menu_locations() as $location => $label ) : ?>
+		<h2><?php echo esc_html( $label ); ?></h2>
+		<p class="pen-inline-field">
+			<label for="pen-source-<?php echo esc_attr( $location ); ?>"><?php esc_html_e( 'Use', 'pen' ); ?></label>
+			<select id="pen-source-<?php echo esc_attr( $location ); ?>" name="pen_menus[source_<?php echo esc_attr( $location ); ?>]">
+				<option value="" <?php selected( $menus[ 'source_' . $location ], '' ); ?>>
+					<?php
+					echo has_nav_menu( $location )
+						? esc_html__( 'Automatic (now: the WordPress menu assigned to this location)', 'pen' )
+						: esc_html__( 'Automatic (now: the list below)', 'pen' );
+					?>
+				</option>
+				<option value="theme" <?php selected( $menus[ 'source_' . $location ], 'theme' ); ?>><?php esc_html_e( 'The list below', 'pen' ); ?></option>
+				<option value="wordpress" <?php selected( $menus[ 'source_' . $location ], 'wordpress' ); ?>><?php esc_html_e( 'A WordPress menu (Appearance → Menus)', 'pen' ); ?></option>
+			</select>
+		</p>
+		<?php pen_render_menu_rows( $location, $menus[ 'items_' . $location ] ); ?>
+	<?php endforeach; ?>
+
+	<details class="pen-keywords">
+		<summary><?php esc_html_e( 'Link keywords', 'pen' ); ?></summary>
+		<p class="description"><?php esc_html_e( 'Type a keyword in any Link box (here or in the Customizer) and it follows the site. An item whose keyword doesn\'t apply, such as shop without WooCommerce, is hidden.', 'pen' ); ?></p>
+		<table class="widefat striped">
+			<tbody>
+				<?php foreach ( pen_link_keywords() as $keyword => $label ) : ?>
+					<tr><td><code><?php echo esc_html( $keyword ); ?></code></td><td><?php echo esc_html( $label ); ?></td><td><?php echo esc_html( pen_keyword_url( $keyword ) ? pen_keyword_url( $keyword ) : __( '(not available on this site)', 'pen' ) ); ?></td></tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
+	</details>
 	<?php
 }

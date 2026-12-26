@@ -123,3 +123,55 @@
 		} );
 	} );
 } )( jQuery );
+
+/**
+ * Theme Settings → Menus: add, remove and reorder menu rows.
+ * Row inputs are renumbered before the form is sent so the saved order matches the screen.
+ */
+( function () {
+	'use strict';
+
+	function renumber( table ) {
+		var name = table.getAttribute( 'data-name' );
+		table.querySelectorAll( 'tbody tr' ).forEach( function ( row, i ) {
+			row.querySelectorAll( 'input' ).forEach( function ( input ) {
+				input.name = input.name.replace( /\[items_[a-z]+\]\[[^\]]*\]/, name.replace( 'pen_menus', '' ) + '[' + i + ']' );
+			} );
+		} );
+	}
+
+	document.addEventListener( 'click', function ( e ) {
+		var button = e.target.closest( '.pen-menu-add, .pen-menu-up, .pen-menu-down, .pen-menu-remove' );
+		if ( ! button ) {
+			return;
+		}
+		e.preventDefault();
+
+		if ( button.classList.contains( 'pen-menu-add' ) ) {
+			var table = button.closest( 'p' ).previousElementSibling.previousElementSibling;
+			var template = button.closest( 'p' ).previousElementSibling;
+			var tbody = table.querySelector( 'tbody' );
+			tbody.insertAdjacentHTML( 'beforeend', template.innerHTML.replace( /__i__/g, String( tbody.rows.length ) ) );
+			tbody.rows[ tbody.rows.length - 1 ].querySelector( 'input[type="text"]' ).focus();
+			renumber( table );
+			return;
+		}
+
+		var row = button.closest( 'tr' );
+		var tableEl = row.closest( 'table' );
+		if ( button.classList.contains( 'pen-menu-remove' ) ) {
+			row.remove();
+		} else if ( button.classList.contains( 'pen-menu-up' ) && row.previousElementSibling ) {
+			row.parentNode.insertBefore( row, row.previousElementSibling );
+			button.focus();
+		} else if ( button.classList.contains( 'pen-menu-down' ) && row.nextElementSibling ) {
+			row.parentNode.insertBefore( row.nextElementSibling, row );
+			button.focus();
+		}
+		renumber( tableEl );
+	} );
+
+	document.addEventListener( 'submit', function ( e ) {
+		e.target.querySelectorAll( '.pen-menu-table' ).forEach( renumber );
+	} );
+} )();

@@ -84,3 +84,27 @@
 .pen-amelia-colors summary { cursor: pointer; font-weight: 600; }
 .pen-amelia-colors table { margin-top: 8px; }
 .pen-amelia-colors td { display: flex; align-items: center; gap: 8px; }
+
+/* Display tab: switches */
+.pen-display { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 12px; }
+.pen-display__group { margin: 0; padding: 8px 20px 16px; background: #fff; border: 1px solid #dcdcde; }
+.pen-display__group legend { padding: 0 6px; font-size: 14px; font-weight: 600; }
+.pen-switch { display: flex; align-items: center; gap: 10px; padding: 7px 0; cursor: pointer; }
+.pen-switch input[type="checkbox"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pen-switch__track { position: relative; flex: 0 0 36px; height: 20px; border-radius: 10px; background: #8c8f94; transition: background .15s; }
+.pen-switch__track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.pen-switch input:checked + .pen-switch__track { background: #2271b1; }
+.pen-switch input:checked + .pen-switch__track::after { transform: translateX(16px); }
+.pen-switch input:focus-visible + .pen-switch__track { outline: 2px solid #2271b1; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pen-switch__track, .pen-switch__track::after { transition: none; } }
+
+/* Menus tab */
+.pen-menu-table { max-width: 900px; margin-top: 8px; }
+.pen-menu-table th, .pen-menu-table td { vertical-align: middle; }
+.pen-menu-table__show, .pen-menu-table__tab { width: 64px; text-align: center !important; }
+.pen-menu-table__actions { width: 96px; white-space: nowrap; text-align: right; }
+.pen-menu-table__actions .button-link { min-width: 24px; font-size: 16px; text-decoration: none; }
+.pen-keywords { max-width: 900px; margin: 24px 0; }
+.pen-keywords summary { cursor: pointer; font-weight: 600; }
+.pen-keywords table { margin-top: 8px; }
+.pen-keywords td:last-child { color: #646970; word-break: break-all; }

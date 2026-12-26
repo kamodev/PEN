@@ -291,63 +291,50 @@ function pen_course_instructor_names( $c ) {
 }
 
 /**
- * Primary menu fallback until a menu is assigned.
- */
-function pen_menu_fallback() {
-	$items = array(
-		get_post_type_archive_link( 'pen_course' )     => __( 'Classes', 'pen' ),
-		get_post_type_archive_link( 'pen_instructor' ) => __( 'Instructors', 'pen' ),
-	);
-	$blog  = get_option( 'page_for_posts' );
-	$items[ $blog ? get_permalink( $blog ) : home_url( '/?post_type=post' ) ] = __( 'Resources', 'pen' );
-	if ( pen_has_woo() ) {
-		$items[ wc_get_page_permalink( 'shop' ) ] = __( 'Gear', 'pen' );
-	}
-	foreach ( array( 'about', 'contact' ) as $slug ) {
-		$page = get_page_by_path( $slug );
-		if ( $page ) {
-			$items[ get_permalink( $page ) ] = get_the_title( $page );
-		}
-	}
-
-	echo '<ul class="menu">';
-	foreach ( $items as $url => $label ) {
-		if ( $url ) {
-			echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
-		}
-	}
-	echo '</ul>';
-}
-
-/**
- * Footer column content until widgets are added.
+ * Footer column content when the column has no widgets.
+ *
+ * Column 1: "Explore" links (Theme Settings → Menus). Column 2: contact
+ * details from the Customizer, or the latest resources when none are set.
+ * Column 3: "Stay Ready" newsletter prompt.
  *
  * @param int $column Column number (1-3).
  */
 function pen_footer_default_column( $column ) {
 	if ( 1 === $column ) {
-		echo '<h2 class="pen-footer__heading">' . esc_html__( 'Training', 'pen' ) . '</h2><ul>';
-		echo '<li><a href="' . esc_url( get_post_type_archive_link( 'pen_course' ) ) . '">' . esc_html__( 'Class Schedule', 'pen' ) . '</a></li>';
-		$tracks = get_terms( array( 'taxonomy' => 'pen_track', 'hide_empty' => false, 'number' => 5 ) );
-		if ( ! is_wp_error( $tracks ) ) {
-			foreach ( $tracks as $track ) {
-				echo '<li><a href="' . esc_url( get_term_link( $track ) ) . '">' . esc_html( $track->name ) . '</a></li>';
+		echo '<h2 class="pen-footer__heading">' . esc_html__( 'Explore', 'pen' ) . '</h2>';
+		pen_render_menu( 'explore', array( 'depth' => 1 ) );
+		return;
+	}
+
+	if ( 2 === $column ) {
+		$email   = pen_mod( 'pen_contact_email' );
+		$phone   = pen_mod( 'pen_contact_phone' );
+		$address = pen_mod( 'pen_contact_address' );
+		if ( $email || $phone || $address ) {
+			echo '<h2 class="pen-footer__heading">' . esc_html__( 'Contact', 'pen' ) . '</h2><ul class="pen-footer__contact">';
+			if ( $email ) {
+				echo '<li>' . pen_get_icon( 'email' ) . '<a href="mailto:' . esc_attr( antispambot( $email ) ) . '">' . esc_html( antispambot( $email ) ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- theme SVG.
 			}
+			if ( $phone ) {
+				echo '<li>' . pen_get_icon( 'phone' ) . '<a href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- theme SVG.
+			}
+			if ( $address ) {
+				echo '<li>' . pen_get_icon( 'pin' ) . '<span>' . nl2br( esc_html( $address ) ) . '</span></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- theme SVG.
+			}
+			echo '</ul>';
+			return;
 		}
-		echo '<li><a href="' . esc_url( get_post_type_archive_link( 'pen_instructor' ) ) . '">' . esc_html__( 'Instructors', 'pen' ) . '</a></li>';
-		echo '</ul>';
-	} elseif ( 2 === $column ) {
 		echo '<h2 class="pen-footer__heading">' . esc_html__( 'Resources', 'pen' ) . '</h2><ul>';
-		$posts = get_posts( array( 'posts_per_page' => 5, 'ignore_sticky_posts' => true ) );
-		foreach ( $posts as $item ) {
+		foreach ( get_posts( array( 'posts_per_page' => 5, 'ignore_sticky_posts' => true ) ) as $item ) {
 			echo '<li><a href="' . esc_url( get_permalink( $item ) ) . '">' . esc_html( get_the_title( $item ) ) . '</a></li>';
 		}
 		echo '</ul>';
-	} else {
-		echo '<h2 class="pen-footer__heading">' . esc_html__( 'Stay Ready', 'pen' ) . '</h2>';
-		echo '<p>' . esc_html__( 'New class dates and field-tested tips, straight to your inbox.', 'pen' ) . '</p>';
-		echo '<a class="pen-btn pen-btn--sm" href="' . esc_url( home_url( '/#newsletter' ) ) . '">' . esc_html__( 'Join the Network', 'pen' ) . '</a>';
+		return;
 	}
+
+	echo '<h2 class="pen-footer__heading">' . esc_html__( 'Stay Ready', 'pen' ) . '</h2>';
+	echo '<p>' . esc_html__( 'New class dates and field-tested tips, straight to your inbox.', 'pen' ) . '</p>';
+	echo '<a class="pen-btn pen-btn--sm" href="' . esc_url( home_url( '/#newsletter' ) ) . '">' . esc_html__( 'Join the Network', 'pen' ) . '</a>';
 }
 
 /**

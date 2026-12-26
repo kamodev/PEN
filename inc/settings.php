@@ -162,7 +162,7 @@ function pen_id_fields() {
  * @return array
  */
 function pen_choice_fields() {
-	return array_merge( pen_layout_fields(), pen_integration_fields() );
+	return array_merge( pen_layout_fields(), pen_integration_fields(), pen_display_fields() );
 }
 
 /**
@@ -193,6 +193,9 @@ function pen_setting_defaults() {
 function pen_setting_group( $key ) {
 	if ( 0 === strpos( $key, 'color_' ) ) {
 		return 'colors';
+	}
+	if ( 0 === strpos( $key, 'show_' ) ) {
+		return 'display';
 	}
 	if ( array_key_exists( $key, pen_integration_fields() ) || array_key_exists( $key, pen_id_fields() ) ) {
 		return 'integrations';
@@ -464,6 +467,24 @@ function pen_color_presets() {
 				'color_ink'          => '#2a2118',
 				'color_ink_soft'     => '#5d5040',
 				'color_border'       => '#dccfb7',
+			),
+		),
+		'forest'   => array(
+			__( 'Forest & Clay', 'pen' ),
+			array(
+				'color_accent'       => '#a0451c',
+				'color_accent_hover' => '#85380f',
+				'color_accent_ink'   => '#ffffff',
+				'color_olive'        => '#2f5236',
+				'color_sand'         => '#c9b48a',
+				'color_dark'         => '#1d3a28',
+				'color_dark_2'       => '#263a2a',
+				'color_bg'           => '#f9f5ec',
+				'color_surface'      => '#fefcf7',
+				'color_surface_alt'  => '#ebe6cd',
+				'color_ink'          => '#1c1e17',
+				'color_ink_soft'     => '#594d3c',
+				'color_border'       => '#d3cbb6',
 			),
 		),
 	);

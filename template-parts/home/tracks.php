@@ -5,6 +5,10 @@
  * @package PEN
  */
 
+if ( ! pen_show( 'tracks' ) ) {
+	return;
+}
+
 ?>
 <section class="pen-section" id="tracks">
 	<div class="pen-container">

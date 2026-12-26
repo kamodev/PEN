@@ -5,7 +5,7 @@
  * @package PEN
  */
 
-if ( ! pen_mod( 'pen_stats_enable' ) ) {
+if ( ! pen_show( 'stats' ) ) {
 	return;
 }
 ?>

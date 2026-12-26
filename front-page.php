@@ -1,8 +1,11 @@
 <?php
 /**
- * Front page: hero, stats, training tracks, upcoming classes, mission,
- * instructors, testimonials, resources and newsletter. The WooCommerce
- * integration adds a gear section (inc/woocommerce/hooks.php).
+ * Front page: hero, stats, training tracks, upcoming classes, gift cards,
+ * why train with us, mission, meet your instructor, instructor grid, podcast,
+ * private training, testimonials, resources, newsletter and a closing call to
+ * action. The WooCommerce integration adds a gear section
+ * (inc/woocommerce/template-functions.php). Every section has a show/hide
+ * switch in Appearance → Theme Settings → Display.
  *
  * If a static front page is set and has content, that content is shown
  * after the mission section.
@@ -14,7 +17,7 @@ get_header();
 
 $sections = apply_filters(
 	'pen_front_page_sections',
-	array( 'hero', 'stats', 'tracks', 'classes', 'mission', 'page-content', 'instructors', 'testimonials', 'resources', 'newsletter' )
+	array( 'hero', 'stats', 'tracks', 'classes', 'giftcard', 'why', 'mission', 'page-content', 'featured-instructor', 'instructors', 'podcast', 'private', 'testimonials', 'resources', 'newsletter', 'closing' )
 );
 
 foreach ( $sections as $section ) {

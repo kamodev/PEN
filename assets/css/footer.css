@@ -11,9 +11,13 @@
 .pen-footer a { color: #e3e0d6; text-decoration: none; }
 .pen-footer a:hover { color: var(--pen-accent); }
 .pen-footer__top { padding: clamp(48px, 6vw, 80px) 0 2.5rem; }
-.pen-footer__grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2.5rem; }
-@media (max-width: 900px) { .pen-footer__grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .pen-footer__grid { grid-template-columns: 1fr; } }
+/* Flex so hidden columns (Theme Settings → Display) leave no gaps. */
+.pen-footer__grid { display: flex; flex-wrap: wrap; gap: 2.5rem; }
+.pen-footer__about { flex: 1.4 1 280px; }
+.pen-footer__col { flex: 1 1 180px; min-width: 0; }
+.pen-footer__contact li { display: flex; align-items: flex-start; gap: .6rem; }
+.pen-footer__contact svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: .2em; color: var(--pen-sand); }
+.pen-footer__contact a, .pen-footer__contact span { overflow-wrap: anywhere; }
 .pen-footer .widget-title, .pen-footer h2.pen-footer__heading {
 	color: #fff; font-size: 1rem; letter-spacing: .14em; margin-bottom: 1rem;
 }

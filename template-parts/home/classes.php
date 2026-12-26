@@ -5,6 +5,10 @@
  * @package PEN
  */
 
+if ( ! pen_show( 'classes' ) ) {
+	return;
+}
+
 $classes = pen_upcoming_courses( max( 1, (int) pen_mod( 'pen_classes_count' ) ) );
 ?>
 <section class="pen-section pen-section--alt" id="schedule">
