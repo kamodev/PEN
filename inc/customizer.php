@@ -19,98 +19,98 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function pen_defaults() {
 	$defaults = array(
-		'pen_announce_text'      => __( 'New Stop the Bleed & Family Preparedness classes added — seats are limited.', 'pen' ),
-		'pen_announce_link'      => 'find-a-class',
-		'pen_announce_link_text' => __( 'View schedule', 'pen' ),
+		'pen_announce_text'       => __( 'New Stop the Bleed & Family Preparedness classes added — seats are limited.', 'pen' ),
+		'pen_announce_link'       => 'find-a-class',
+		'pen_announce_link_text'  => __( 'View schedule', 'pen' ),
 
-		'pen_brand_tagline'      => __( 'Train · Prepare · Lead', 'pen' ),
+		'pen_brand_tagline'       => __( 'Train · Prepare · Lead', 'pen' ),
 		'pen_spotlight_title'     => __( 'Private training for your group', 'pen' ),
 		'pen_spotlight_text'      => __( 'Churches, schools, businesses and neighborhood groups — we bring the class to you.', 'pen' ),
 		'pen_spotlight_link_text' => __( 'Request private training', 'pen' ),
 		'pen_spotlight_url'       => '#private-training',
 
-		'pen_hero_eyebrow'       => __( 'Preparedness Education Network', 'pen' ),
-		'pen_hero_title'         => __( 'Be the one who is <em>ready</em>.', 'pen' ),
-		'pen_hero_text'          => __( 'Hands-on training in emergency medicine, personal protection, and family preparedness — taught by experienced instructors, built for everyday people.', 'pen' ),
-		'pen_hero_image'         => '',
-		'pen_hero_btn1_text'     => __( 'Find a Class', 'pen' ),
-		'pen_hero_btn1_url'      => 'find-a-class',
-		'pen_hero_btn2_text'     => __( 'Free Preparedness Guide', 'pen' ),
-		'pen_hero_btn2_url'      => '#newsletter',
-		'pen_hero_btn3_text'     => __( 'Give a Gift Card', 'pen' ),
-		'pen_hero_btn3_url'      => '#gift-cards',
-		'pen_hero_proof'         => __( 'Small classes. Hands-on practice. Beginner-friendly instructors.', 'pen' ),
-		'pen_hero_card_image'    => '',
-		'pen_hero_card_alt'      => '',
-		'pen_hero_card_title'    => __( 'Learn by doing', 'pen' ),
-		'pen_hero_card_text'     => __( 'Every class is hands-on: you practice each skill until you can do it yourself, not just watch slides.', 'pen' ),
+		'pen_hero_eyebrow'        => __( 'Preparedness Education Network', 'pen' ),
+		'pen_hero_title'          => __( 'Be the one who is <em>ready</em>.', 'pen' ),
+		'pen_hero_text'           => __( 'Hands-on training in emergency medicine, personal protection, and family preparedness — taught by experienced instructors, built for everyday people.', 'pen' ),
+		'pen_hero_image'          => '',
+		'pen_hero_btn1_text'      => __( 'Find a Class', 'pen' ),
+		'pen_hero_btn1_url'       => 'find-a-class',
+		'pen_hero_btn2_text'      => __( 'Free Preparedness Guide', 'pen' ),
+		'pen_hero_btn2_url'       => '#newsletter',
+		'pen_hero_btn3_text'      => __( 'Give a Gift Card', 'pen' ),
+		'pen_hero_btn3_url'       => '#gift-cards',
+		'pen_hero_proof'          => __( 'Small classes. Hands-on practice. Beginner-friendly instructors.', 'pen' ),
+		'pen_hero_card_image'     => '',
+		'pen_hero_card_alt'       => '',
+		'pen_hero_card_title'     => __( 'Learn by doing', 'pen' ),
+		'pen_hero_card_text'      => __( 'Every class is hands-on: you practice each skill until you can do it yourself, not just watch slides.', 'pen' ),
 
-		'pen_tracks_title'       => __( 'Training Tracks', 'pen' ),
-		'pen_tracks_text'        => __( 'Build real capability one skill at a time. Every track starts at the fundamentals and progresses to scenario-based training.', 'pen' ),
+		'pen_tracks_title'        => __( 'Training Tracks', 'pen' ),
+		'pen_tracks_text'         => __( 'Build real capability one skill at a time. Every track starts at the fundamentals and progresses to scenario-based training.', 'pen' ),
 
-		'pen_classes_title'      => __( 'Upcoming Classes', 'pen' ),
-		'pen_classes_text'       => __( 'Small class sizes, real-world scenarios, and instructors who have done it for a living.', 'pen' ),
-		'pen_classes_count'      => 5,
+		'pen_classes_title'       => __( 'Upcoming Classes', 'pen' ),
+		'pen_classes_text'        => __( 'Small class sizes, real-world scenarios, and instructors who have done it for a living.', 'pen' ),
+		'pen_classes_count'       => 5,
 
-		'pen_mission_eyebrow'    => __( 'Our Mission', 'pen' ),
-		'pen_mission_title'      => __( 'Preparedness is a skill. Skills can be taught.', 'pen' ),
-		'pen_mission_text'       => __( 'We believe capable citizens make resilient families and communities. Our network brings together instructors, curriculum and resources so anyone can go from uncertain to ready.', 'pen' ),
-		'pen_mission_points'     => "Instructor-led, hands-on classes\nCurriculum that builds from fundamentals\nFree guides, checklists and articles\nA community that trains together",
-		'pen_mission_image'      => '',
-		'pen_mission_btn_text'   => __( 'About the Network', 'pen' ),
-		'pen_mission_btn_url'    => '/about/',
+		'pen_mission_eyebrow'     => __( 'Our Mission', 'pen' ),
+		'pen_mission_title'       => __( 'Preparedness is a skill. Skills can be taught.', 'pen' ),
+		'pen_mission_text'        => __( 'We believe capable citizens make resilient families and communities. Our network brings together instructors, curriculum and resources so anyone can go from uncertain to ready.', 'pen' ),
+		'pen_mission_points'      => "Instructor-led, hands-on classes\nCurriculum that builds from fundamentals\nFree guides, checklists and articles\nA community that trains together",
+		'pen_mission_image'       => '',
+		'pen_mission_btn_text'    => __( 'About the Network', 'pen' ),
+		'pen_mission_btn_url'     => '/about/',
 
-		'pen_gift_eyebrow'       => __( 'Gift cards', 'pen' ),
-		'pen_gift_title'         => __( 'Give someone the skills to be ready.', 'pen' ),
-		'pen_gift_text'          => __( 'A gift card covers any class, in any amount — a practical present for birthdays, holidays, graduations or a new homeowner.', 'pen' ),
-		'pen_gift_points'        => "Choose any amount\nSent by email right away\nGood for any scheduled class\nOne simple code to redeem",
-		'pen_gift_btn_text'      => __( 'Buy a Gift Card', 'pen' ),
-		'pen_gift_btn_url'       => 'shop',
-		'pen_gift_card_note'     => __( 'Good toward any class or private training session.', 'pen' ),
+		'pen_gift_eyebrow'        => __( 'Gift cards', 'pen' ),
+		'pen_gift_title'          => __( 'Give someone the skills to be ready.', 'pen' ),
+		'pen_gift_text'           => __( 'A gift card covers any class, in any amount — a practical present for birthdays, holidays, graduations or a new homeowner.', 'pen' ),
+		'pen_gift_points'         => "Choose any amount\nSent by email right away\nGood for any scheduled class\nOne simple code to redeem",
+		'pen_gift_btn_text'       => __( 'Buy a Gift Card', 'pen' ),
+		'pen_gift_btn_url'        => 'shop',
+		'pen_gift_card_note'      => __( 'Good toward any class or private training session.', 'pen' ),
 
-		'pen_why_eyebrow'        => __( 'Why train with us', 'pen' ),
-		'pen_why_title'          => __( 'Steady, practical training for everyday people.', 'pen' ),
-		'pen_why_points'         => "Hands-on practice instead of lectures and slides.\nMedical, safety and home-readiness skills organized around real life.\nWelcoming to beginners, families and experienced students alike.\nA clear next class to take when you finish each one.",
-		'pen_why_callout_title'  => __( 'Prepared, not scared.', 'pen' ),
-		'pen_why_callout_text'   => __( 'We teach confidence and readiness — never fear, hype or gimmicks.', 'pen' ),
+		'pen_why_eyebrow'         => __( 'Why train with us', 'pen' ),
+		'pen_why_title'           => __( 'Steady, practical training for everyday people.', 'pen' ),
+		'pen_why_points'          => "Hands-on practice instead of lectures and slides.\nMedical, safety and home-readiness skills organized around real life.\nWelcoming to beginners, families and experienced students alike.\nA clear next class to take when you finish each one.",
+		'pen_why_callout_title'   => __( 'Prepared, not scared.', 'pen' ),
+		'pen_why_callout_text'    => __( 'We teach confidence and readiness — never fear, hype or gimmicks.', 'pen' ),
 
 		'pen_featured_eyebrow'    => __( 'Meet your instructor', 'pen' ),
 		'pen_featured_instructor' => 0,
 
-		'pen_podcast_eyebrow'    => __( 'Podcast', 'pen' ),
-		'pen_podcast_title'      => __( 'Listen and learn on the go', 'pen' ),
-		'pen_podcast_text'       => __( 'Conversations with our instructors and guests on preparedness, safety and self-reliance.', 'pen' ),
+		'pen_podcast_eyebrow'     => __( 'Podcast', 'pen' ),
+		'pen_podcast_title'       => __( 'Listen and learn on the go', 'pen' ),
+		'pen_podcast_text'        => __( 'Conversations with our instructors and guests on preparedness, safety and self-reliance.', 'pen' ),
 
-		'pen_private_eyebrow'    => __( 'Private training & consulting', 'pen' ),
-		'pen_private_title'      => __( 'Training built around your home, group or organization.', 'pen' ),
-		'pen_private_text'       => __( 'One-on-one lessons, private group classes, home-readiness planning and preparedness consulting for businesses, churches and community groups. Tell us what you need and we will plan it with you.', 'pen' ),
-		'pen_private_btn_text'   => __( 'Request Information', 'pen' ),
-		'pen_private_btn_url'    => '/contact/',
-		'pen_private_image'      => '',
+		'pen_private_eyebrow'     => __( 'Private training & consulting', 'pen' ),
+		'pen_private_title'       => __( 'Training built around your home, group or organization.', 'pen' ),
+		'pen_private_text'        => __( 'One-on-one lessons, private group classes, home-readiness planning and preparedness consulting for businesses, churches and community groups. Tell us what you need and we will plan it with you.', 'pen' ),
+		'pen_private_btn_text'    => __( 'Request Information', 'pen' ),
+		'pen_private_btn_url'     => '/contact/',
+		'pen_private_image'       => '',
 
-		'pen_review_text'        => __( 'Leave a review', 'pen' ),
-		'pen_review_url'         => '',
+		'pen_review_text'         => __( 'Leave a review', 'pen' ),
+		'pen_review_url'          => '',
 
-		'pen_closing_title'      => __( 'Ready to train?', 'pen' ),
-		'pen_closing_text'       => __( 'Browse upcoming class dates, or ask us about private training and group sessions.', 'pen' ),
-		'pen_closing_btn1_text'  => __( 'Find a Class', 'pen' ),
-		'pen_closing_btn1_url'   => 'find-a-class',
-		'pen_closing_btn2_text'  => __( 'Contact Us', 'pen' ),
-		'pen_closing_btn2_url'   => '/contact/',
+		'pen_closing_title'       => __( 'Ready to train?', 'pen' ),
+		'pen_closing_text'        => __( 'Browse upcoming class dates, or ask us about private training and group sessions.', 'pen' ),
+		'pen_closing_btn1_text'   => __( 'Find a Class', 'pen' ),
+		'pen_closing_btn1_url'    => 'find-a-class',
+		'pen_closing_btn2_text'   => __( 'Contact Us', 'pen' ),
+		'pen_closing_btn2_url'    => '/contact/',
 
-		'pen_news_title'         => __( 'Get the Free Family Preparedness Checklist', 'pen' ),
-		'pen_news_text'          => __( 'Join the network for new class dates, training tips and our 72-hour kit checklist. No spam — unsubscribe anytime.', 'pen' ),
-		'pen_news_action'        => '',
-		'pen_news_field'         => 'email',
-		'pen_news_button'        => __( 'Send My Checklist', 'pen' ),
-		'pen_news_image'         => '',
+		'pen_news_title'          => __( 'Get the Free Family Preparedness Checklist', 'pen' ),
+		'pen_news_text'           => __( 'Join the network for new class dates, training tips and our 72-hour kit checklist. No spam — unsubscribe anytime.', 'pen' ),
+		'pen_news_action'         => '',
+		'pen_news_field'          => 'email',
+		'pen_news_button'         => __( 'Send My Checklist', 'pen' ),
+		'pen_news_image'          => '',
 
-		'pen_footer_about'       => __( 'The Preparedness Education Network connects everyday people with practical, instructor-led training in emergency medicine, safety and self-reliance.', 'pen' ),
-		'pen_footer_disclaimer'  => __( 'Training content is for educational purposes only. Always follow applicable laws and seek professional medical care in an emergency.', 'pen' ),
-		'pen_footer_copyright'   => '',
-		'pen_contact_email'      => '',
-		'pen_contact_phone'      => '',
-		'pen_contact_address'    => '',
+		'pen_footer_about'        => __( 'The Preparedness Education Network connects everyday people with practical, instructor-led training in emergency medicine, safety and self-reliance.', 'pen' ),
+		'pen_footer_disclaimer'   => __( 'Training content is for educational purposes only. Always follow applicable laws and seek professional medical care in an emergency.', 'pen' ),
+		'pen_footer_copyright'    => '',
+		'pen_contact_email'       => '',
+		'pen_contact_phone'       => '',
+		'pen_contact_address'     => '',
 	);
 
 	$stats = array(
@@ -191,7 +191,8 @@ function pen_sanitize_link( $value ) {
 	if ( 0 === strpos( $value, '#' ) ) {
 		return '#' . sanitize_html_class( substr( $value, 1 ) );
 	}
-	return esc_url_raw( $value, array( 'http', 'https', 'mailto', 'tel' ) ) ?: esc_url_raw( home_url( $value ) );
+	$url = esc_url_raw( $value, array( 'http', 'https', 'mailto', 'tel' ) );
+	return '' !== $url ? $url : esc_url_raw( home_url( $value ) );
 }
 
 /**
@@ -268,9 +269,9 @@ function pen_customize_register( $wp_customize ) {
 			$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, $id, $args ) );
 		} else {
 			$control_type = array(
-				'html'     => 'textarea',
-				'link'     => 'text',
-				'icon'     => 'select',
+				'html' => 'textarea',
+				'link' => 'text',
+				'icon' => 'select',
 			);
 			if ( ! isset( $extra['type'] ) ) {
 				$args['type'] = isset( $control_type[ $type ] ) ? $control_type[ $type ] : $type;
@@ -291,28 +292,34 @@ function pen_customize_register( $wp_customize ) {
 	);
 
 	$sections = array(
-		'pen_brand'    => __( 'Colors', 'pen' ),
-		'pen_announce' => __( 'Announcement Bar', 'pen' ),
-		'pen_header'   => __( 'Header', 'pen' ),
+		'pen_brand'     => __( 'Colors', 'pen' ),
+		'pen_announce'  => __( 'Announcement Bar', 'pen' ),
+		'pen_header'    => __( 'Header', 'pen' ),
 		'pen_spotlight' => __( 'Spotlight Strip', 'pen' ),
-		'pen_hero'     => __( 'Home: Hero', 'pen' ),
-		'pen_stats'    => __( 'Home: Stats Strip', 'pen' ),
-		'pen_tracks'   => __( 'Home: Training Tracks', 'pen' ),
-		'pen_classes'  => __( 'Home: Upcoming Classes', 'pen' ),
-		'pen_gift'     => __( 'Home: Gift Cards', 'pen' ),
-		'pen_why'      => __( 'Home: Why Train With Us', 'pen' ),
-		'pen_mission'  => __( 'Home: Mission', 'pen' ),
-		'pen_featured' => __( 'Home: Meet Your Instructor', 'pen' ),
-		'pen_podcast'  => __( 'Home: Podcast', 'pen' ),
-		'pen_private'  => __( 'Home: Private Training', 'pen' ),
-		'pen_sections' => __( 'Home: Testimonials', 'pen' ),
-		'pen_closing'  => __( 'Home: Closing Call to Action', 'pen' ),
-		'pen_news'     => __( 'Newsletter', 'pen' ),
-		'pen_social'   => __( 'Social Links', 'pen' ),
-		'pen_footer'   => __( 'Footer', 'pen' ),
+		'pen_hero'      => __( 'Home: Hero', 'pen' ),
+		'pen_stats'     => __( 'Home: Stats Strip', 'pen' ),
+		'pen_tracks'    => __( 'Home: Training Tracks', 'pen' ),
+		'pen_classes'   => __( 'Home: Upcoming Classes', 'pen' ),
+		'pen_gift'      => __( 'Home: Gift Cards', 'pen' ),
+		'pen_why'       => __( 'Home: Why Train With Us', 'pen' ),
+		'pen_mission'   => __( 'Home: Mission', 'pen' ),
+		'pen_featured'  => __( 'Home: Meet Your Instructor', 'pen' ),
+		'pen_podcast'   => __( 'Home: Podcast', 'pen' ),
+		'pen_private'   => __( 'Home: Private Training', 'pen' ),
+		'pen_sections'  => __( 'Home: Testimonials', 'pen' ),
+		'pen_closing'   => __( 'Home: Closing Call to Action', 'pen' ),
+		'pen_news'      => __( 'Newsletter', 'pen' ),
+		'pen_social'    => __( 'Social Links', 'pen' ),
+		'pen_footer'    => __( 'Footer', 'pen' ),
 	);
 	foreach ( $sections as $id => $title ) {
-		$wp_customize->add_section( $id, array( 'title' => $title, 'panel' => 'pen_theme' ) );
+		$wp_customize->add_section(
+			$id,
+			array(
+				'title' => $title,
+				'panel' => 'pen_theme',
+			)
+		);
 	}
 
 	$link_help = array( 'description' => __( 'A keyword such as find-a-class, shop or blog (list in Theme Settings → Menus), a page path ("/about/"), a full URL, or an anchor ("#newsletter").', 'pen' ) );
@@ -408,7 +415,18 @@ function pen_customize_register( $wp_customize ) {
 
 	$add( 'pen_classes_title', 'pen_classes', __( 'Section title', 'pen' ) );
 	$add( 'pen_classes_text', 'pen_classes', __( 'Section intro', 'pen' ), 'textarea' );
-	$add( 'pen_classes_count', 'pen_classes', __( 'Number of classes to show', 'pen' ), 'number', array( 'input_attrs' => array( 'min' => 1, 'max' => 12 ) ) );
+	$add(
+		'pen_classes_count',
+		'pen_classes',
+		__( 'Number of classes to show', 'pen' ),
+		'number',
+		array(
+			'input_attrs' => array(
+				'min' => 1,
+				'max' => 12,
+			),
+		)
+	);
 
 	$add( 'pen_mission_eyebrow', 'pen_mission', __( 'Eyebrow', 'pen' ) );
 	$add( 'pen_mission_title', 'pen_mission', __( 'Title', 'pen' ) );
@@ -434,10 +452,27 @@ function pen_customize_register( $wp_customize ) {
 
 	$add( 'pen_featured_eyebrow', 'pen_featured', __( 'Eyebrow', 'pen' ) );
 	$instructor_choices = array( 0 => __( 'First instructor (by order)', 'pen' ) );
-	foreach ( get_posts( array( 'post_type' => 'pen_instructor', 'posts_per_page' => 100, 'orderby' => 'title', 'order' => 'ASC' ) ) as $instructor ) {
+	foreach ( get_posts(
+		array(
+			'post_type'      => 'pen_instructor',
+			'posts_per_page' => 100,
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+		)
+	) as $instructor ) {
 		$instructor_choices[ $instructor->ID ] = get_the_title( $instructor );
 	}
-	$add( 'pen_featured_instructor', 'pen_featured', __( 'Instructor', 'pen' ), 'number', array( 'type' => 'select', 'choices' => $instructor_choices, 'description' => __( 'Uses the instructor\'s photo, role and excerpt (or the start of their bio).', 'pen' ) ) );
+	$add(
+		'pen_featured_instructor',
+		'pen_featured',
+		__( 'Instructor', 'pen' ),
+		'number',
+		array(
+			'type'        => 'select',
+			'choices'     => $instructor_choices,
+			'description' => __( 'Uses the instructor\'s photo, role and excerpt (or the start of their bio).', 'pen' ),
+		)
+	);
 
 	$add( 'pen_podcast_eyebrow', 'pen_podcast', __( 'Eyebrow', 'pen' ) );
 	$add( 'pen_podcast_title', 'pen_podcast', __( 'Title', 'pen' ) );

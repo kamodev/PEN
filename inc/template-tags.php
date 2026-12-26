@@ -325,7 +325,12 @@ function pen_footer_default_column( $column ) {
 			return;
 		}
 		echo '<h2 class="pen-footer__heading">' . esc_html__( 'Resources', 'pen' ) . '</h2><ul>';
-		foreach ( get_posts( array( 'posts_per_page' => 5, 'ignore_sticky_posts' => true ) ) as $item ) {
+		foreach ( get_posts(
+			array(
+				'posts_per_page'      => 5,
+				'ignore_sticky_posts' => true,
+			)
+		) as $item ) {
 			echo '<li><a href="' . esc_url( get_permalink( $item ) ) . '">' . esc_html( get_the_title( $item ) ) . '</a></li>';
 		}
 		echo '</ul>';

@@ -161,6 +161,7 @@ With neither chosen, the band uses the Customizer's **Form action URL** (for Mai
 | `pen_newsletter_form_html` (filter) | Replace the newsletter band's form |
 | `pen_link_keywords`, `pen_keyword_url`, `pen_find_class_url`, `pen_schedule_shortcodes` (filters) | Add link keywords, change where they point, or how the Find a Class page is found |
 | `pen_display_groups` (filter) | Add or remove show/hide switches |
+| `pen_setting_defaults` (filter) | Change the theme's default settings. Read once per page load, so add it from a plugin or child theme's `functions.php` |
 | `pen_mailpoet_rate_limit` (filter) | Sign-ups allowed per IP address every 10 minutes (default 5; 0 turns the limit off) |
 
 ## Multisite
@@ -189,7 +190,7 @@ Each class has these fields: start date, end date, time, duration, location, pri
 bin/build-release.sh    # → dist/preparedness-network-<version>.zip (+ .sha256)
 ```
 
-This builds the zip you upload under **Appearance → Themes → Add New → Upload** (or **Network Admin → Themes → Add New** on multisite). It packages the committed files with `git archive` into a `preparedness-network/` folder, and leaves out `bin/`, `README.md` and Git files (see `.gitattributes`). The build stops if:
+This builds the zip you upload under **Appearance → Themes → Add New → Upload** (or **Network Admin → Themes → Add New** on multisite). It packages the committed files with `git archive` into a `preparedness-network/` folder, and leaves out `bin/`, `tests/`, `README.md`, the development tool files and Git files (see `.gitattributes`). The build stops if:
 
 - the `Version:` in `style.css` doesn't match `PEN_VERSION` in `functions.php`,
 - any PHP file fails `php -l`,
@@ -207,3 +208,28 @@ WITH_WOOCOMMERCE=1 bin/test-server.sh  # also install WooCommerce with demo prod
 ```
 
 This script installs WordPress 7.1 with SQLite next to the repo (`../pen-test-site`), links the theme, loads demo content from `bin/seed-demo.php` and starts PHP's built-in server. You need `php` with `pdo_sqlite`, `git` and `curl`. With `MULTISITE=1`, the script sets up a subdirectory network with a second site at `/second/`. The network gets its own folder, `../pen-test-network`. `WITH_WOOCOMMERCE=1` downloads WooCommerce from its GitHub releases. WooCommerce doesn't officially support SQLite, so its background tasks may log database errors on this test server; a real site on MySQL won't have them. MailPoet doesn't run on SQLite at all, so test it on a MySQL/MariaDB site.
+
+## Development checks
+
+```bash
+composer install && npm install   # once: PHPCS, ESLint, Stylelint, Playwright
+bin/check.sh                      # all static checks
+npm run test:smoke                # browser test; needs the test server running
+```
+
+`bin/check.sh` runs:
+
+- **PHP syntax** (`php -l`) on every PHP file.
+- **PHPCS** with the WordPress Coding Standards and PHP 7.4+ compatibility (`phpcs.xml.dist`). `composer fix:php` applies the automatic fixes. Review what it changes before committing.
+- **ESLint** with WordPress's rules and Prettier formatting (`eslint.config.mjs`). `npx eslint --fix assets/js` formats the scripts.
+- **Stylelint** with WordPress's rules (`.stylelintrc.json`). Compact one-line rules and BEM class names (`pen-hero__card--wide`) are allowed. Class names that come from WooCommerce, MailPoet, Amelia and Elementor are exempt.
+
+`npm run test:smoke` (`tests/smoke.mjs`) opens the local test site in a headless browser and checks:
+
+- **Pages:** each page loads without PHP warnings or script errors, and nothing scrolls sideways on a phone.
+- **Links:** every Find a Class link goes to the same place.
+- **Header and page controls:** the mobile menu, search panel, announcement bar and back-to-top button work by keyboard.
+- **WooCommerce:** affiliate products link straight to the partner store.
+- **Theme Settings:** the screens load, and the menu editor works.
+
+The test saves the Menus tab once and then restores it. Set `PEN_URL`, `PEN_USER`, `PEN_PASS` or `PEN_CHROME` to test another site or browser. Run `npx playwright install chromium` once if Playwright has no browser yet.

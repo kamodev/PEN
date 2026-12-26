@@ -1,2 +1,6 @@
 # Release zips built by bin/build-release.sh
 /dist/
+
+# Development tools (npm install / composer install)
+/node_modules/
+/vendor/

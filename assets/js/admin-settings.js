@@ -1,10 +1,17 @@
 /**
- * Theme Settings screens: color pickers, presets, live preview and contrast checks.
+ * Theme Settings screens.
+ *
+ * Colors tab: color pickers, presets, live preview and contrast checks.
+ * Menus tab: add, remove and reorder menu rows.
  */
+
+/* Colors ------------------------------------------------------------------- */
+
 ( function ( $ ) {
 	'use strict';
 
-	var i18n = window.penSettings || {};
+	const i18n = window.penSettings || {};
+	const LOW_CONTRAST = 4.5; // WCAG AA for normal text.
 
 	function hexToRgb( hex ) {
 		hex = String( hex || '' ).replace( '#', '' );
@@ -14,71 +21,97 @@
 		if ( ! /^[0-9a-f]{6}$/i.test( hex ) ) {
 			return null;
 		}
-		var n = parseInt( hex, 16 );
-		return [ ( n >> 16 ) & 255, ( n >> 8 ) & 255, n & 255 ];
+		return [ 0, 2, 4 ].map( function ( i ) {
+			return parseInt( hex.slice( i, i + 2 ), 16 );
+		} );
 	}
 
 	function luminance( rgb ) {
-		var c = rgb.map( function ( v ) {
+		const c = rgb.map( function ( v ) {
 			v /= 255;
-			return v <= 0.03928 ? v / 12.92 : Math.pow( ( v + 0.055 ) / 1.055, 2.4 );
+			return v <= 0.03928
+				? v / 12.92
+				: Math.pow( ( v + 0.055 ) / 1.055, 2.4 );
 		} );
 		return 0.2126 * c[ 0 ] + 0.7152 * c[ 1 ] + 0.0722 * c[ 2 ];
 	}
 
 	function contrast( a, b ) {
-		var x = hexToRgb( a );
-		var y = hexToRgb( b );
+		const x = hexToRgb( a );
+		const y = hexToRgb( b );
 		if ( ! x || ! y ) {
 			return null;
 		}
-		var l1 = luminance( x );
-		var l2 = luminance( y );
+		const l1 = luminance( x );
+		const l2 = luminance( y );
 		return ( Math.max( l1, l2 ) + 0.05 ) / ( Math.min( l1, l2 ) + 0.05 );
 	}
 
 	function initColors( $wrap ) {
-		var $inputs = $wrap.find( '.pen-color-field' );
-		var $preview = $wrap.find( '.pen-preview' );
-		var $contrast = $wrap.find( '.pen-contrast' );
-		var pairs = $contrast.data( 'pairs' ) || [];
-		var locked = '1' === String( $wrap.data( 'disabled' ) );
-		var pending = null;
+		const $inputs = $wrap.find( '.pen-color-field' );
+		const preview = $wrap.find( '.pen-preview' ).get( 0 );
+		const $contrast = $wrap.find( '.pen-contrast' );
+		const pairs = $contrast.data( 'pairs' ) || [];
+		const locked = '1' === String( $wrap.data( 'disabled' ) );
+		let pending = null;
 
-		// Effective color for a key: typed value, else the inherited one.
+		// Effective color for a key: the typed value, else the inherited one.
 		function resolved( key ) {
 			if ( '#' === key.charAt( 0 ) ) {
 				return key;
 			}
-			var $input = $inputs.filter( '[data-key="' + key + '"]' );
-			return $.trim( $input.val() ) || $input.data( 'inherit' );
+			const $input = $inputs.filter( '[data-key="' + key + '"]' );
+			return (
+				String( $input.val() || '' ).trim() || $input.data( 'inherit' )
+			);
+		}
+
+		function contrastRow( pair ) {
+			const fg = resolved( pair[ 1 ] );
+			const bg = resolved( pair[ 2 ] );
+			const ratio = contrast( fg, bg );
+			if ( null === ratio ) {
+				return null;
+			}
+			const low = ratio < LOW_CONTRAST;
+			return $( '<li/>' )
+				.toggleClass( 'is-low', low )
+				.append(
+					$(
+						'<span class="pen-contrast__sample" aria-hidden="true">Aa</span>'
+					).css( {
+						color: fg,
+						background: bg,
+					} ),
+					$( '<span class="pen-contrast__label"/>' ).text(
+						pair[ 0 ]
+					),
+					$( '<span class="pen-contrast__ratio"/>' ).text(
+						ratio.toFixed( 1 ) + ':1'
+					),
+					$( '<span class="pen-contrast__status"/>' ).text(
+						( low ? i18n.low : i18n.ok ) || ''
+					)
+				);
 		}
 
 		function update() {
 			pending = null;
-			$inputs.each( function () {
-				var $input = $( this );
-				$preview[ 0 ].style.setProperty( $input.data( 'var' ), resolved( $input.data( 'key' ) ) );
-			} );
-
-			$contrast.empty();
-			pairs.forEach( function ( pair ) {
-				var fg = resolved( pair[ 1 ] );
-				var bg = resolved( pair[ 2 ] );
-				var ratio = contrast( fg, bg );
-				if ( null === ratio ) {
-					return;
-				}
-				var low = ratio < 4.5;
-				var $li = $( '<li/>' ).toggleClass( 'is-low', low );
-				$( '<span class="pen-contrast__sample" aria-hidden="true">Aa</span>' ).css( { color: fg, background: bg } ).appendTo( $li );
-				$( '<span class="pen-contrast__label"/>' ).text( pair[ 0 ] ).appendTo( $li );
-				$( '<span class="pen-contrast__ratio"/>' ).text( ratio.toFixed( 1 ) + ':1' ).appendTo( $li );
-				$( '<span class="pen-contrast__status"/>' ).text( low ? i18n.low : i18n.ok ).appendTo( $li );
-				$contrast.append( $li );
-			} );
+			if ( preview ) {
+				$inputs.each( function () {
+					const $input = $( this );
+					preview.style.setProperty(
+						$input.data( 'var' ),
+						resolved( $input.data( 'key' ) )
+					);
+				} );
+			}
+			$contrast
+				.empty()
+				.append( pairs.map( contrastRow ).filter( Boolean ) );
 		}
 
+		// Color pickers fire many change events while dragging; redraw once per burst.
 		function queue() {
 			if ( ! pending ) {
 				pending = window.setTimeout( update, 30 );
@@ -86,16 +119,13 @@
 		}
 
 		if ( ! locked ) {
-			$inputs.wpColorPicker( {
-				change: queue,
-				clear: queue,
-			} );
+			$inputs.wpColorPicker( { change: queue, clear: queue } );
 			$inputs.on( 'input change', queue );
 
 			$wrap.on( 'click', '.pen-preset', function () {
-				var colors = $( this ).data( 'colors' ) || {};
+				const colors = $( this ).data( 'colors' ) || {};
 				$inputs.each( function () {
-					var key = $( this ).data( 'key' );
+					const key = $( this ).data( 'key' );
 					if ( colors[ key ] ) {
 						$( this ).wpColorPicker( 'color', colors[ key ] );
 					}
@@ -105,9 +135,12 @@
 
 			$wrap.on( 'click', '.pen-clear-colors', function () {
 				$inputs.each( function () {
-					var $input = $( this );
+					const $input = $( this );
 					if ( $input.val() ) {
-						$input.closest( '.wp-picker-container' ).find( '.wp-picker-clear' ).trigger( 'click' );
+						$input
+							.closest( '.wp-picker-container' )
+							.find( '.wp-picker-clear' )
+							.trigger( 'click' );
 					}
 				} );
 				queue();
@@ -124,54 +157,90 @@
 	} );
 } )( jQuery );
 
-/**
- * Theme Settings → Menus: add, remove and reorder menu rows.
- * Row inputs are renumbered before the form is sent so the saved order matches the screen.
- */
+/* Menus -------------------------------------------------------------------- */
+
 ( function () {
 	'use strict';
 
-	function renumber( table ) {
-		var name = table.getAttribute( 'data-name' );
-		table.querySelectorAll( 'tbody tr' ).forEach( function ( row, i ) {
-			row.querySelectorAll( 'input' ).forEach( function ( input ) {
-				input.name = input.name.replace( /\[items_[a-z]+\]\[[^\]]*\]/, name.replace( 'pen_menus', '' ) + '[' + i + ']' );
+	// Inputs are named pen_menus[items_<location>][<row>][<field>]. Rows are
+	// renumbered after every change so the saved order matches the screen.
+	function renumber( editor ) {
+		editor
+			.querySelectorAll( '.pen-menu-table tbody tr' )
+			.forEach( function ( row, i ) {
+				row.querySelectorAll( 'input' ).forEach( function ( input ) {
+					input.name = input.name.replace(
+						/^([^[]+\[[^\]]+\])\[[^\]]*\]/,
+						'$1[' + i + ']'
+					);
+				} );
 			} );
-		} );
+		const max =
+			parseInt( editor.getAttribute( 'data-max' ), 10 ) || Infinity;
+		editor.querySelector( '.pen-menu-add' ).disabled =
+			rows( editor ).length >= max;
+	}
+
+	function rows( editor ) {
+		return editor.querySelector( '.pen-menu-table tbody' ).rows;
+	}
+
+	function addRow( editor ) {
+		const tbody = editor.querySelector( '.pen-menu-table tbody' );
+		const template = editor.querySelector( '.pen-menu-template' );
+		tbody.insertAdjacentHTML(
+			'beforeend',
+			template.innerHTML.replace( /__i__/g, String( tbody.rows.length ) )
+		);
+		tbody.rows[ tbody.rows.length - 1 ]
+			.querySelector( 'input[type="text"]' )
+			.focus();
+	}
+
+	// After a row is removed, keep keyboard focus nearby: the next row, the
+	// previous row, or the Add button.
+	function removeRow( editor, row ) {
+		const neighbor = row.nextElementSibling || row.previousElementSibling;
+		row.remove();
+		const target = neighbor
+			? neighbor.querySelector( '.pen-menu-remove' )
+			: editor.querySelector( '.pen-menu-add' );
+		target.focus();
+	}
+
+	function moveRow( row, button, up ) {
+		const other = up ? row.previousElementSibling : row.nextElementSibling;
+		if ( ! other ) {
+			return;
+		}
+		if ( up ) {
+			row.parentNode.insertBefore( row, other );
+		} else {
+			row.parentNode.insertBefore( other, row );
+		}
+		button.focus();
 	}
 
 	document.addEventListener( 'click', function ( e ) {
-		var button = e.target.closest( '.pen-menu-add, .pen-menu-up, .pen-menu-down, .pen-menu-remove' );
-		if ( ! button ) {
+		const button = e.target.closest(
+			'.pen-menu-add, .pen-menu-up, .pen-menu-down, .pen-menu-remove'
+		);
+		const editor = button && button.closest( '.pen-menu-editor' );
+		if ( ! editor ) {
 			return;
 		}
 		e.preventDefault();
 
+		const row = button.closest( 'tr' );
 		if ( button.classList.contains( 'pen-menu-add' ) ) {
-			var table = button.closest( 'p' ).previousElementSibling.previousElementSibling;
-			var template = button.closest( 'p' ).previousElementSibling;
-			var tbody = table.querySelector( 'tbody' );
-			tbody.insertAdjacentHTML( 'beforeend', template.innerHTML.replace( /__i__/g, String( tbody.rows.length ) ) );
-			tbody.rows[ tbody.rows.length - 1 ].querySelector( 'input[type="text"]' ).focus();
-			renumber( table );
-			return;
+			addRow( editor );
+		} else if ( button.classList.contains( 'pen-menu-remove' ) ) {
+			removeRow( editor, row );
+		} else {
+			moveRow( row, button, button.classList.contains( 'pen-menu-up' ) );
 		}
-
-		var row = button.closest( 'tr' );
-		var tableEl = row.closest( 'table' );
-		if ( button.classList.contains( 'pen-menu-remove' ) ) {
-			row.remove();
-		} else if ( button.classList.contains( 'pen-menu-up' ) && row.previousElementSibling ) {
-			row.parentNode.insertBefore( row, row.previousElementSibling );
-			button.focus();
-		} else if ( button.classList.contains( 'pen-menu-down' ) && row.nextElementSibling ) {
-			row.parentNode.insertBefore( row.nextElementSibling, row );
-			button.focus();
-		}
-		renumber( tableEl );
+		renumber( editor );
 	} );
 
-	document.addEventListener( 'submit', function ( e ) {
-		e.target.querySelectorAll( '.pen-menu-table' ).forEach( renumber );
-	} );
+	document.querySelectorAll( '.pen-menu-editor' ).forEach( renumber );
 } )();

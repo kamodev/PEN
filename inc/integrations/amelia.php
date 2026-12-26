@@ -90,7 +90,7 @@ add_filter( 'pen_meta_fields', 'pen_amelia_meta_fields' );
  * @return array
  */
 function pen_amelia_course_data( $data, $post_id ) {
-	$event = (int) get_post_meta( $post_id, '_pen_amelia_event', true );
+	$event                = (int) get_post_meta( $post_id, '_pen_amelia_event', true );
 	$data['amelia_event'] = $event;
 	if ( $event && pen_amelia_active() ) {
 		$data['register'] = get_permalink( $post_id ) . '#register';
@@ -178,15 +178,15 @@ add_filter( 'pen_style_parts', 'pen_amelia_style_part' );
  */
 function pen_amelia_color_map() {
 	return array(
-		__( 'Primary color', 'pen' )             => pen_setting( 'color_accent' ),
-		__( 'Success color', 'pen' )             => '#3f7d3a',
-		__( 'Error color', 'pen' )               => '#b3261e',
-		__( 'Form background', 'pen' )           => pen_setting( 'color_surface' ),
-		__( 'Heading text', 'pen' )              => pen_setting( 'color_ink' ),
-		__( 'Content text', 'pen' )              => pen_setting( 'color_ink_soft' ),
-		__( 'Sidebar background', 'pen' )        => pen_setting( 'color_dark' ),
-		__( 'Input border', 'pen' )              => pen_setting( 'color_border' ),
-		__( 'Primary button text', 'pen' )       => pen_setting( 'color_accent_ink' ),
-		__( 'Font', 'pen' )                      => 'Inter',
+		__( 'Primary color', 'pen' )       => pen_setting( 'color_accent' ),
+		__( 'Success color', 'pen' )       => '#3f7d3a',
+		__( 'Error color', 'pen' )         => '#b3261e',
+		__( 'Form background', 'pen' )     => pen_setting( 'color_surface' ),
+		__( 'Heading text', 'pen' )        => pen_setting( 'color_ink' ),
+		__( 'Content text', 'pen' )        => pen_setting( 'color_ink_soft' ),
+		__( 'Sidebar background', 'pen' )  => pen_setting( 'color_dark' ),
+		__( 'Input border', 'pen' )        => pen_setting( 'color_border' ),
+		__( 'Primary button text', 'pen' ) => pen_setting( 'color_accent_ink' ),
+		__( 'Font', 'pen' )                => 'Inter',
 	);
 }

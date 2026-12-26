@@ -101,7 +101,7 @@ add_action( 'template_redirect', 'pen_wc_external_redirect' );
 /**
  * Keep affiliate product pages out of WordPress's XML sitemap.
  *
- * @param array $args Sitemap query arguments.
+ * @param array  $args Sitemap query arguments.
  * @param string $post_type Post type.
  * @return array
  */

@@ -15,17 +15,17 @@
 
 get_header();
 
-$sections = apply_filters(
+$pen_sections = apply_filters(
 	'pen_front_page_sections',
 	array( 'hero', 'stats', 'tracks', 'classes', 'giftcard', 'why', 'mission', 'page-content', 'featured-instructor', 'instructors', 'podcast', 'private', 'testimonials', 'resources', 'newsletter', 'closing' )
 );
 
-foreach ( $sections as $section ) {
+foreach ( $pen_sections as $pen_section ) {
 	// Integrations render their own sections (e.g. the WooCommerce gear grid).
-	if ( has_action( 'pen_home_section_' . $section ) ) {
-		do_action( 'pen_home_section_' . $section );
+	if ( has_action( 'pen_home_section_' . $pen_section ) ) {
+		do_action( 'pen_home_section_' . $pen_section );
 	} else {
-		get_template_part( 'template-parts/home/' . $section );
+		get_template_part( 'template-parts/home/' . $pen_section );
 	}
 }
 

@@ -10,8 +10,12 @@
 <?php
 list( $pen_btn_label, $pen_btn_url ) = pen_show( 'header_cta' ) ? pen_header_button() : array( '', '' );
 ?>
-<?php if ( pen_show( 'announcement' ) && pen_mod( 'pen_announce_text' ) ) : ?>
-	<div class="pen-announcement" id="pen-announcement" data-key="<?php echo esc_attr( md5( pen_mod( 'pen_announce_text' ) ) ); ?>">
+<?php
+if ( pen_show( 'announcement' ) && pen_mod( 'pen_announce_text' ) ) :
+	// Changes with the message, so a new announcement shows again after an old one was dismissed.
+	$pen_announce_key = md5( pen_mod( 'pen_announce_text' ) );
+	?>
+	<div class="pen-announcement" id="pen-announcement" data-key="<?php echo esc_attr( $pen_announce_key ); ?>">
 		<div class="pen-container">
 			<span>
 				<?php echo esc_html( pen_mod( 'pen_announce_text' ) ); ?>
@@ -22,15 +26,27 @@ list( $pen_btn_label, $pen_btn_url ) = pen_show( 'header_cta' ) ? pen_header_but
 			<button type="button" class="pen-announcement__close" aria-label="<?php esc_attr_e( 'Dismiss announcement', 'pen' ); ?>">&times;</button>
 		</div>
 	</div>
-<?php endif; ?>
+	<?php
+	// Hide a dismissed bar before it is painted (main.js handles the close button).
+	wp_print_inline_script_tag( "try{if(localStorage.getItem('pen-announce-" . $pen_announce_key . "')){document.getElementById('pen-announcement').classList.add('is-hidden');}}catch(e){}" );
+endif;
+?>
 
 <header class="pen-header" id="masthead">
 	<div class="pen-container pen-header__inner">
 		<a class="pen-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 			<?php
 			if ( has_custom_logo() ) {
-				$logo_id = get_theme_mod( 'custom_logo' );
-				echo wp_get_attachment_image( $logo_id, 'full', false, array( 'class' => 'custom-logo', 'alt' => get_bloginfo( 'name' ) ) );
+				$pen_logo_id = get_theme_mod( 'custom_logo' );
+				echo wp_get_attachment_image(
+					$pen_logo_id,
+					'full',
+					false,
+					array(
+						'class' => 'custom-logo',
+						'alt'   => get_bloginfo( 'name' ),
+					)
+				);
 			} else {
 				?>
 				<span class="pen-brand__mark" aria-hidden="true">PEN</span>
