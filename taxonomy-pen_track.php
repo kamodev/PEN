@@ -5,4 +5,5 @@
  * @package PEN
  */
 
+// Reuse the class schedule template.
 require locate_template( 'archive-pen_course.php' );

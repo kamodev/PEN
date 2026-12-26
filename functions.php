@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PEN_VERSION', '1.4.0' );
+define( 'PEN_VERSION', '0.9.1' );
 define( 'PEN_DIR', get_template_directory() );
 define( 'PEN_URI', get_template_directory_uri() );
 
@@ -77,11 +77,31 @@ function pen_setup() {
 	add_theme_support(
 		'editor-color-palette',
 		array(
-			array( 'name' => __( 'Accent', 'pen' ), 'slug' => 'blaze', 'color' => pen_setting( 'color_accent' ) ),
-			array( 'name' => __( 'Secondary', 'pen' ), 'slug' => 'olive', 'color' => pen_setting( 'color_olive' ) ),
-			array( 'name' => __( 'Muted Accent', 'pen' ), 'slug' => 'coyote', 'color' => pen_setting( 'color_sand' ) ),
-			array( 'name' => __( 'Dark', 'pen' ), 'slug' => 'gunmetal', 'color' => pen_setting( 'color_dark' ) ),
-			array( 'name' => __( 'Background', 'pen' ), 'slug' => 'paper', 'color' => pen_setting( 'color_bg' ) ),
+			array(
+				'name'  => __( 'Accent', 'pen' ),
+				'slug'  => 'blaze',
+				'color' => pen_setting( 'color_accent' ),
+			),
+			array(
+				'name'  => __( 'Secondary', 'pen' ),
+				'slug'  => 'olive',
+				'color' => pen_setting( 'color_olive' ),
+			),
+			array(
+				'name'  => __( 'Muted Accent', 'pen' ),
+				'slug'  => 'coyote',
+				'color' => pen_setting( 'color_sand' ),
+			),
+			array(
+				'name'  => __( 'Dark', 'pen' ),
+				'slug'  => 'gunmetal',
+				'color' => pen_setting( 'color_dark' ),
+			),
+			array(
+				'name'  => __( 'Background', 'pen' ),
+				'slug'  => 'paper',
+				'color' => pen_setting( 'color_bg' ),
+			),
 		)
 	);
 
@@ -178,7 +198,8 @@ function pen_style_parts() {
  * Scripts and styles.
  */
 function pen_scripts() {
-	wp_enqueue_style( 'pen-fonts', pen_fonts_url(), array(), null );
+	// No version: the font URL itself changes when the fonts change.
+	wp_enqueue_style( 'pen-fonts', pen_fonts_url(), array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 
 	// Each part depends on the previous one so they print in order.
 	$previous = 'pen-fonts';
@@ -221,7 +242,10 @@ add_action( 'enqueue_block_editor_assets', 'pen_editor_colors' );
  */
 function pen_resource_hints( $urls, $relation_type ) {
 	if ( 'preconnect' === $relation_type && wp_style_is( 'pen-fonts', 'queue' ) ) {
-		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
+		$urls[] = array(
+			'href' => 'https://fonts.gstatic.com',
+			'crossorigin',
+		);
 	}
 	return $urls;
 }

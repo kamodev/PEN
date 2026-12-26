@@ -9,7 +9,7 @@ if ( ! pen_show( 'classes' ) ) {
 	return;
 }
 
-$classes = pen_upcoming_courses( max( 1, (int) pen_mod( 'pen_classes_count' ) ) );
+$pen_classes = pen_upcoming_courses( max( 1, (int) pen_mod( 'pen_classes_count' ) ) );
 ?>
 <section class="pen-section pen-section--alt" id="schedule">
 	<div class="pen-container">
@@ -19,11 +19,11 @@ $classes = pen_upcoming_courses( max( 1, (int) pen_mod( 'pen_classes_count' ) ) 
 			<p><?php echo esc_html( pen_mod( 'pen_classes_text' ) ); ?></p>
 		</div>
 
-		<?php if ( $classes->have_posts() ) : ?>
+		<?php if ( $pen_classes->have_posts() ) : ?>
 			<div class="pen-schedule">
 				<?php
-				while ( $classes->have_posts() ) :
-					$classes->the_post();
+				while ( $pen_classes->have_posts() ) :
+					$pen_classes->the_post();
 					get_template_part( 'template-parts/course-row' );
 				endwhile;
 				wp_reset_postdata();

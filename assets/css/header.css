@@ -44,14 +44,13 @@
 .pen-brand:hover { color: #fff; }
 .pen-brand .custom-logo { max-height: 56px; width: auto; }
 .pen-brand__mark {
-	display: grid; place-items: center;
+	display: grid; place-items: center; flex-shrink: 0;
 	width: 44px; height: 44px; border: 2px solid var(--pen-accent);
 	font-family: var(--pen-font-head); font-weight: 700; letter-spacing: .05em; color: var(--pen-accent);
 }
 .pen-brand__text { display: flex; flex-direction: column; line-height: 1.05; }
 .pen-brand__name { font-family: var(--pen-font-head); font-size: 1.2rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
 .pen-brand__tag { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pen-sand); }
-.pen-brand__mark { flex-shrink: 0; }
 @media (max-width: 560px) {
 	.pen-brand__name { font-size: .95rem; letter-spacing: .03em; }
 	.pen-brand__tag { display: none; }
@@ -100,7 +99,7 @@
 	.pen-menu-toggle { display: grid; }
 	.pen-header__cta { display: none; }
 	.pen-nav {
-		position: fixed; inset: 0 0 0 auto; width: min(360px, 88vw);
+		position: fixed; inset: 0 0 0 auto; width: min(360px, 88vw); margin-left: 0;
 		background: var(--pen-dark); padding: 88px 0 2rem; overflow-y: auto;
 		transform: translateX(100%); visibility: hidden; transition: transform .25s ease, visibility .25s; z-index: 99;
 		box-shadow: -10px 0 30px rgba(0, 0, 0, .35);
@@ -114,11 +113,13 @@
 	}
 	.pen-nav__cta { display: block; padding: 1.5rem; }
 	.pen-header__actions { margin-left: auto; }
-	.pen-nav { margin-left: 0; }
 }
 @media (min-width: 1201px) { .pen-nav__cta { display: none; } }
 
 body.pen-nav-open { overflow: hidden; }
+
+/* Back-to-top moves keyboard focus to the header (tabindex="-1"); it isn't a control, so no outline. */
+.pen-header:focus { outline: none; }
 
 /* ==========================================================================
    Minimal header (checkout and funnel steps)

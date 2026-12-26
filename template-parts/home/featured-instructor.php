@@ -17,7 +17,10 @@ if ( ! $pen_id || 'publish' !== get_post_status( $pen_id ) || 'pen_instructor' !
 		array(
 			'post_type'      => 'pen_instructor',
 			'posts_per_page' => 1,
-			'orderby'        => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
+			'orderby'        => array(
+				'menu_order' => 'ASC',
+				'title'      => 'ASC',
+			),
 			'fields'         => 'ids',
 		)
 	);

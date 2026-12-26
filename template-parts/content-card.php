@@ -5,7 +5,7 @@
  * @package PEN
  */
 
-$terms = 'post' === get_post_type() ? get_the_category() : array();
+$pen_terms = 'post' === get_post_type() ? get_the_category() : array();
 ?>
 <article <?php post_class( 'pen-card' ); ?>>
 	<a class="pen-card__media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
@@ -15,8 +15,8 @@ $terms = 'post' === get_post_type() ? get_the_category() : array();
 		} else {
 			echo '<div class="pen-placeholder">' . pen_get_icon( 'book' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
-		if ( $terms ) {
-			echo '<span class="pen-card__badge">' . esc_html( $terms[0]->name ) . '</span>';
+		if ( $pen_terms ) {
+			echo '<span class="pen-card__badge">' . esc_html( $pen_terms[0]->name ) . '</span>';
 		}
 		?>
 	</a>

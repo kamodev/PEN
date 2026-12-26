@@ -9,7 +9,7 @@ if ( ! pen_show( 'resources' ) ) {
 	return;
 }
 
-$posts_query = new WP_Query(
+$pen_posts_query = new WP_Query(
 	array(
 		'post_type'           => 'post',
 		'posts_per_page'      => 3,
@@ -18,12 +18,12 @@ $posts_query = new WP_Query(
 	)
 );
 
-if ( ! $posts_query->have_posts() ) {
+if ( ! $pen_posts_query->have_posts() ) {
 	return;
 }
 
-$blog_id  = (int) get_option( 'page_for_posts' );
-$blog_url = $blog_id ? get_permalink( $blog_id ) : home_url( '/?post_type=post' );
+$pen_blog_id  = (int) get_option( 'page_for_posts' );
+$pen_blog_url = $pen_blog_id ? get_permalink( $pen_blog_id ) : home_url( '/?post_type=post' );
 ?>
 <section class="pen-section" id="resources">
 	<div class="pen-container">
@@ -34,15 +34,15 @@ $blog_url = $blog_id ? get_permalink( $blog_id ) : home_url( '/?post_type=post' 
 		</div>
 		<div class="pen-grid pen-grid--3">
 			<?php
-			while ( $posts_query->have_posts() ) :
-				$posts_query->the_post();
+			while ( $pen_posts_query->have_posts() ) :
+				$pen_posts_query->the_post();
 				get_template_part( 'template-parts/content', 'card' );
 			endwhile;
 			wp_reset_postdata();
 			?>
 		</div>
 		<div class="pen-section-foot">
-			<a class="pen-btn pen-btn--dark" href="<?php echo esc_url( $blog_url ); ?>"><?php esc_html_e( 'Browse All Resources', 'pen' ); ?></a>
+			<a class="pen-btn pen-btn--dark" href="<?php echo esc_url( $pen_blog_url ); ?>"><?php esc_html_e( 'Browse All Resources', 'pen' ); ?></a>
 		</div>
 	</div>
 </section>

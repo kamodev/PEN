@@ -58,12 +58,19 @@ $tracks = array(
 );
 foreach ( $tracks as $slug => $track ) {
 	if ( ! term_exists( $slug, 'pen_track' ) ) {
-		wp_insert_term( $track[0], 'pen_track', array( 'slug' => $slug, 'description' => $track[1] ) );
+		wp_insert_term(
+			$track[0],
+			'pen_track',
+			array(
+				'slug'        => $slug,
+				'description' => $track[1],
+			)
+		);
 	}
 }
 
 // Instructors.
-$instructors = array(
+$instructors    = array(
 	array( 'Marcus Hale', 'Lead Medical Instructor', 'NREMT-P · Former Army Combat Medic', 1 ),
 	array( 'Dana Whitfield', 'Preparedness Director', 'FEMA CERT Trainer · 15 yrs Emergency Management', 2 ),
 	array( 'Luis Ortega', 'Protection Instructor', 'Retired Law Enforcement · Defensive Tactics', 3 ),
@@ -77,7 +84,10 @@ foreach ( $instructors as $i ) {
 			'post_title'   => $i[0],
 			'post_content' => sprintf( '%s has spent years teaching everyday people the skills that matter when help is minutes away. Their classes are practical, patient and built around realistic scenarios.', $i[0] ),
 			'menu_order'   => $i[3],
-			'meta'         => array( '_pen_role' => $i[1], '_pen_credentials' => $i[2] ),
+			'meta'         => array(
+				'_pen_role'        => $i[1],
+				'_pen_credentials' => $i[2],
+			),
 		)
 	);
 }
@@ -92,7 +102,10 @@ $classes = array(
 	array( 'Land Navigation Field Course', 45, '', '7:30 AM – 3:30 PM', '8 hours', 'State Forest – Hoffman, NC', '$150', 14, 3, 'advanced', 'comms-navigation', array( 3, 2 ) ),
 	array( '72-Hour Kit Build Night', -20, '', '6:00 PM – 8:30 PM', '2.5 hours', 'Community Center – Raleigh, NC', '$35', 30, 0, '', 'family-preparedness', array( 1 ) ),
 );
-$today = current_time( 'timestamp' );
+$now     = current_datetime();
+$day     = static function ( $offset, $format = 'Y-m-d' ) use ( $now ) {
+	return $now->modify( sprintf( '%+d days', $offset ) )->format( $format );
+};
 foreach ( $classes as $c ) {
 	pen_seed_post(
 		array(
@@ -101,18 +114,18 @@ foreach ( $classes as $c ) {
 			'post_excerpt' => 'Hands-on, instructor-led training.',
 			'post_content' => "<!-- wp:paragraph -->\n<p>This hands-on class takes you from the fundamentals to confident action under realistic, time-pressured scenarios. Expect short lectures, lots of repetition, and plenty of time to ask questions.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2>What You Will Learn</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul><li>Core principles and why they work</li><li>Step-by-step skills practice with coaching</li><li>Scenario drills that build decision-making</li><li>A take-home reference card and resource list</li></ul>\n<!-- /wp:list -->",
 			'meta'         => array(
-				'_pen_start_date'   => gmdate( 'Y-m-d', $today + $c[1] * DAY_IN_SECONDS ),
-				'_pen_end_date'     => $c[2] ? gmdate( 'Y-m-d', $today + $c[2] * DAY_IN_SECONDS ) : '',
-				'_pen_time'         => $c[3],
-				'_pen_duration'     => $c[4],
-				'_pen_location'     => $c[5],
-				'_pen_price'        => $c[6],
-				'_pen_capacity'     => $c[7],
-				'_pen_seats_left'   => $c[8],
-				'_pen_level'        => $c[9],
-				'_pen_bring'        => "Water and a packed lunch\nComfortable clothes you can kneel in\nNotebook and pen",
-				'_pen_prereqs'      => 'intermediate' === $c[9] || 'advanced' === $c[9] ? 'Completion of an introductory course in this track, or equivalent experience.' : '',
-				'_pen_instructors'  => array_map(
+				'_pen_start_date'  => $day( $c[1] ),
+				'_pen_end_date'    => $c[2] ? $day( $c[2] ) : '',
+				'_pen_time'        => $c[3],
+				'_pen_duration'    => $c[4],
+				'_pen_location'    => $c[5],
+				'_pen_price'       => $c[6],
+				'_pen_capacity'    => $c[7],
+				'_pen_seats_left'  => $c[8],
+				'_pen_level'       => $c[9],
+				'_pen_bring'       => "Water and a packed lunch\nComfortable clothes you can kneel in\nNotebook and pen",
+				'_pen_prereqs'     => 'intermediate' === $c[9] || 'advanced' === $c[9] ? 'Completion of an introductory course in this track, or equivalent experience.' : '',
+				'_pen_instructors' => array_map(
 					function ( $idx ) use ( $instructor_ids ) {
 						return $instructor_ids[ $idx ];
 					},
@@ -137,7 +150,11 @@ foreach ( $quotes as $i => $q ) {
 			'post_title'   => $q[0],
 			'post_content' => $q[1],
 			'menu_order'   => $i,
-			'meta'         => array( '_pen_rating' => '5', '_pen_course' => $q[2], '_pen_hometown' => $q[3] ),
+			'meta'         => array(
+				'_pen_rating'   => '5',
+				'_pen_course'   => $q[2],
+				'_pen_hometown' => $q[3],
+			),
 		)
 	);
 }
@@ -159,7 +176,7 @@ foreach ( $posts as $i => $p ) {
 		array(
 			'post_type'     => 'post',
 			'post_title'    => $p[0],
-			'post_date'     => gmdate( 'Y-m-d H:i:s', $today - ( $i + 1 ) * 3 * DAY_IN_SECONDS ),
+			'post_date'     => $day( -( $i + 1 ) * 3, 'Y-m-d H:i:s' ),
 			'post_category' => array( $cats[ $p[1] ] ),
 			'post_content'  => "<!-- wp:paragraph -->\n<p>Preparedness does not start with gear — it starts with a plan. In this guide our instructors walk through the essentials, what to prioritize first, and the common mistakes they see in class.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2>Start With the Basics</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Focus on the threats most likely where you live, then build outward. Small, consistent steps beat one big shopping trip.</p>\n<!-- /wp:paragraph -->",
 		)
@@ -247,7 +264,14 @@ if ( class_exists( 'WooCommerce' ) ) {
 		array( 'Handheld Emergency Radio', '59.00', '', 'Hand-crank and solar NOAA weather radio with phone charging.' ),
 	);
 	foreach ( $products as $p ) {
-		if ( get_posts( array( 'post_type' => 'product', 'title' => $p[0], 'post_status' => 'any', 'fields' => 'ids' ) ) ) {
+		if ( get_posts(
+			array(
+				'post_type'   => 'product',
+				'title'       => $p[0],
+				'post_status' => 'any',
+				'fields'      => 'ids',
+			)
+		) ) {
 			continue;
 		}
 		$product = new WC_Product_Simple();
@@ -263,7 +287,14 @@ if ( class_exists( 'WooCommerce' ) ) {
 	}
 
 	// An affiliate (external) product: it links straight to the partner store.
-	if ( ! get_posts( array( 'post_type' => 'product', 'title' => 'Portable Solar Generator', 'post_status' => 'any', 'fields' => 'ids' ) ) ) {
+	if ( ! get_posts(
+		array(
+			'post_type'   => 'product',
+			'title'       => 'Portable Solar Generator',
+			'post_status' => 'any',
+			'fields'      => 'ids',
+		)
+	) ) {
 		$affiliate = new WC_Product_External();
 		$affiliate->set_name( 'Portable Solar Generator' );
 		$affiliate->set_status( 'publish' );
@@ -279,7 +310,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 if ( ! get_theme_mod( 'pen_contact_email' ) ) {
 	set_theme_mod( 'pen_contact_email', 'info@preparednesseducation.network' );
 	set_theme_mod( 'pen_contact_phone', '(919) 555-0142' );
-	set_theme_mod( 'pen_contact_address', "Raleigh, NC" );
+	set_theme_mod( 'pen_contact_address', 'Raleigh, NC' );
 }
 
 // Demo newsletter action so the form renders (replace with your provider's URL).

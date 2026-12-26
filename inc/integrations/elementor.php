@@ -272,8 +272,8 @@ function pen_elementor_sync_kit( $force = false ) {
 	$settings['container_width']   = $values['container_width'];
 
 	// Replace this theme's custom colors, keep everyone else's.
-	$ours = wp_list_pluck( $values['pen_custom_colors'], '_id' );
-	$kept = array_filter(
+	$ours                      = wp_list_pluck( $values['pen_custom_colors'], '_id' );
+	$kept                      = array_filter(
 		isset( $settings['custom_colors'] ) ? (array) $settings['custom_colors'] : array(),
 		function ( $color ) use ( $ours ) {
 			return ! in_array( isset( $color['_id'] ) ? $color['_id'] : '', $ours, true );

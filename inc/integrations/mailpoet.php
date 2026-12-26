@@ -79,8 +79,8 @@ function pen_mailpoet_forms() {
 		return array();
 	}
 	$table = $wpdb->prefix . 'mailpoet_forms';
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- MailPoet has no public API for listing forms.
-	$rows = $wpdb->get_results( "SELECT id, name FROM {$table} WHERE deleted_at IS NULL AND status = 'enabled' ORDER BY name" );
+	// MailPoet has no public API for listing forms. The table name is the site prefix plus a constant.
+	$rows  = $wpdb->get_results( "SELECT id, name FROM {$table} WHERE deleted_at IS NULL AND status = 'enabled' ORDER BY name" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$forms = array();
 	foreach ( (array) $rows as $row ) {
 		$forms[ (int) $row->id ] = $row->name;

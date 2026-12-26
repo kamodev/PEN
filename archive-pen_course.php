@@ -17,7 +17,12 @@ if ( $pen_current ) {
 	pen_page_hero( __( 'Class Schedule', 'pen' ), __( 'Hands-on training in emergency medicine, protection and preparedness. Classes fill quickly — reserve your seat early.', 'pen' ) );
 }
 
-$pen_tracks = get_terms( array( 'taxonomy' => 'pen_track', 'hide_empty' => true ) );
+$pen_tracks = get_terms(
+	array(
+		'taxonomy'   => 'pen_track',
+		'hide_empty' => true,
+	)
+);
 ?>
 <div class="pen-section">
 	<div class="pen-container">
