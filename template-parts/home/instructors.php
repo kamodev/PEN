@@ -9,16 +9,19 @@ if ( ! pen_show( 'instructors' ) ) {
 	return;
 }
 
-$instructors = new WP_Query(
+$pen_instructors = new WP_Query(
 	array(
 		'post_type'      => 'pen_instructor',
 		'posts_per_page' => 4,
-		'orderby'        => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
+		'orderby'        => array(
+			'menu_order' => 'ASC',
+			'title'      => 'ASC',
+		),
 		'no_found_rows'  => true,
 	)
 );
 
-if ( ! $instructors->have_posts() ) {
+if ( ! $pen_instructors->have_posts() ) {
 	return;
 }
 ?>
@@ -31,8 +34,8 @@ if ( ! $instructors->have_posts() ) {
 		</div>
 		<div class="pen-grid pen-grid--4">
 			<?php
-			while ( $instructors->have_posts() ) :
-				$instructors->the_post();
+			while ( $pen_instructors->have_posts() ) :
+				$pen_instructors->the_post();
 				get_template_part( 'template-parts/instructor-card' );
 			endwhile;
 			wp_reset_postdata();

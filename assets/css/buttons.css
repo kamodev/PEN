@@ -52,7 +52,7 @@ button[type="submit"]:focus-visible, input[type="submit"]:focus-visible,
 .pen-btn svg { width: 1.1em; height: 1.1em; flex-shrink: 0; }
 
 /* Outline: for dark backgrounds. Square corners keep the border unbroken. */
-.pen-btn--ghost { background: transparent; color: inherit; border-color: currentColor; clip-path: none; }
+.pen-btn--ghost { background: transparent; color: inherit; border-color: currentcolor; clip-path: none; }
 .pen-btn--ghost:hover { background: #fff; border-color: #fff; color: var(--pen-dark); }
 .pen-btn--ghost:focus-visible { outline: 3px solid var(--pen-accent); outline-offset: 2px; }
 

@@ -15,6 +15,16 @@
  * @package PEN
  */
 
+/**
+ * Menu source value meaning "use the WordPress menu assigned in Appearance → Menus".
+ */
+const PEN_MENU_WORDPRESS = 'wordpress'; // phpcs:ignore WordPress.WP.CapitalPDangit.MisspelledInText -- stored option value.
+
+/**
+ * Most items one Theme Settings menu can hold.
+ */
+const PEN_MENU_MAX_ITEMS = 30;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -111,15 +121,15 @@ function pen_menus_option() {
  * Where a location's menu comes from.
  *
  * @param string $location Menu location.
- * @return string 'theme' or 'wordpress'.
+ * @return string 'theme' or PEN_MENU_WORDPRESS.
  */
 function pen_menu_source( $location ) {
 	$menus  = pen_menus_option();
 	$source = $menus[ 'source_' . $location ];
-	if ( 'theme' === $source || 'wordpress' === $source ) {
+	if ( 'theme' === $source || PEN_MENU_WORDPRESS === $source ) {
 		return $source;
 	}
-	return has_nav_menu( $location ) ? 'wordpress' : 'theme';
+	return has_nav_menu( $location ) ? PEN_MENU_WORDPRESS : 'theme';
 }
 
 /**
@@ -169,7 +179,7 @@ function pen_render_menu( $location, $args = array() ) {
 		$args
 	);
 
-	if ( 'wordpress' === pen_menu_source( $location ) && has_nav_menu( $location ) ) {
+	if ( PEN_MENU_WORDPRESS === pen_menu_source( $location ) && has_nav_menu( $location ) ) {
 		wp_nav_menu( $args );
 		return;
 	}
@@ -221,7 +231,7 @@ function pen_sanitize_menus( $input ) {
 	);
 	foreach ( pen_menu_locations() as $location => $label ) {
 		$source                       = isset( $input[ 'source_' . $location ] ) ? (string) $input[ 'source_' . $location ] : '';
-		$out[ 'source_' . $location ] = in_array( $source, array( 'theme', 'wordpress' ), true ) ? $source : '';
+		$out[ 'source_' . $location ] = in_array( $source, array( 'theme', PEN_MENU_WORDPRESS ), true ) ? $source : '';
 
 		$items = array();
 		foreach ( (array) ( isset( $input[ 'items_' . $location ] ) ? $input[ 'items_' . $location ] : array() ) as $item ) {
@@ -240,7 +250,7 @@ function pen_sanitize_menus( $input ) {
 				'show'    => ! empty( $item['show'] ),
 			);
 		}
-		$out[ 'items_' . $location ] = array_slice( $items, 0, 30 );
+		$out[ 'items_' . $location ] = array_slice( $items, 0, PEN_MENU_MAX_ITEMS );
 	}
 	return $out;
 }

@@ -43,8 +43,8 @@ while ( have_posts() ) :
 	$pen_classes = pen_upcoming_courses( 50 );
 	$pen_rows    = array();
 	foreach ( $pen_classes->posts as $pen_class ) {
-		$ids = array_map( 'absint', (array) get_post_meta( $pen_class->ID, '_pen_instructors', true ) );
-		if ( in_array( $pen_id, $ids, true ) ) {
+		$pen_ids = array_map( 'absint', (array) get_post_meta( $pen_class->ID, '_pen_instructors', true ) );
+		if ( in_array( $pen_id, $pen_ids, true ) ) {
 			$pen_rows[] = $pen_class;
 		}
 	}

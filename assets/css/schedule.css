@@ -32,7 +32,7 @@
 .pen-seats--full { color: var(--pen-danger); }
 .pen-seats--open { color: var(--pen-success); }
 .pen-level {
-	display: inline-block; padding: .15rem .5rem; border: 1px solid currentColor; border-radius: 2px;
+	display: inline-block; padding: .15rem .5rem; border: 1px solid currentcolor; border-radius: 2px;
 	font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pen-olive);
 }
 @media (max-width: 720px) {

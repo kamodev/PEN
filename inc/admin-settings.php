@@ -132,7 +132,10 @@ function pen_render_layout_fields( $name, $values, $network, $disabled ) {
 					<fieldset <?php disabled( $disabled ); ?>>
 						<legend class="screen-reader-text"><?php echo esc_html( $label ); ?></legend>
 						<?php
-						foreach ( array( '_sidebar' => __( 'Sidebar', 'pen' ), '_sidebar_position' => __( 'Position', 'pen' ) ) as $suffix => $field_label ) :
+						foreach ( array(
+							'_sidebar'          => __( 'Sidebar', 'pen' ),
+							'_sidebar_position' => __( 'Position', 'pen' ),
+						) as $suffix => $field_label ) :
 							$key     = $context . $suffix;
 							$id      = 'pen-' . str_replace( '_', '-', $key ) . ( $network ? '-network' : '' );
 							$current = isset( $values[ $key ] ) ? $values[ $key ] : '';
@@ -309,7 +312,7 @@ function pen_render_settings_page() {
 	$locked = pen_is_locked( $group );
 	$values = pen_site_settings();
 	$tabs   = array(
-		'layout' => __( 'Layout & Sidebars', 'pen' ),
+		'layout'       => __( 'Layout & Sidebars', 'pen' ),
 		'colors'       => __( 'Colors', 'pen' ),
 		'menus'        => __( 'Menus', 'pen' ),
 		'display'      => __( 'Display', 'pen' ),
@@ -346,16 +349,16 @@ function pen_render_settings_page() {
 			if ( 'menus' === $tab ) {
 				// Menus are their own option (pen_menus), saved by their own settings group.
 				settings_fields( 'pen_menus' );
-				pen_render_menus_tab();
-				submit_button();
-				echo '</form></div>';
-				return;
+			} else {
+				settings_fields( 'pen_settings' );
+				// Marks this save as one tab's fields, to merge with the other tabs' stored values.
+				echo '<input type="hidden" name="pen_settings[_tab]" value="' . esc_attr( $tab ) . '">';
 			}
-			settings_fields( 'pen_settings' );
-			// Marks this save as one tab's fields, to merge with the other tabs' stored values.
-			echo '<input type="hidden" name="pen_settings[_tab]" value="' . esc_attr( $tab ) . '">';
-			if ( 'display' === $tab ) {
-				pen_render_display_tab( $values );
+
+			if ( 'menus' === $tab ) {
+				pen_render_menus_tab();
+			} elseif ( 'display' === $tab ) {
+				pen_render_display_tab();
 			} elseif ( 'integrations' === $tab ) {
 				pen_render_integrations( $values );
 			} elseif ( 'colors' === $tab ) {
@@ -641,10 +644,8 @@ function pen_render_id_field( $name, $key, $values, $label, $options, $none_labe
 
 /**
  * Display tab: show/hide switches by area.
- *
- * @param array $values Saved values.
  */
-function pen_render_display_tab( $values ) {
+function pen_render_display_tab() {
 	echo '<p>' . esc_html__( 'Turn parts of the theme on or off. Content for each part is edited in the Customizer.', 'pen' ) . ' <a href="' . esc_url( admin_url( 'customize.php?autofocus[panel]=pen_theme' ) ) . '">' . esc_html__( 'Open the Customizer', 'pen' ) . '</a></p>';
 	echo '<div class="pen-display">';
 	foreach ( pen_display_groups() as $group_key => $group ) {
@@ -675,7 +676,8 @@ function pen_render_display_tab( $values ) {
 function pen_render_menu_rows( $location, $items ) {
 	$name = 'pen_menus[items_' . $location . ']';
 	?>
-	<table class="widefat pen-menu-table" data-name="<?php echo esc_attr( $name ); ?>">
+	<div class="pen-menu-editor" data-max="<?php echo esc_attr( PEN_MENU_MAX_ITEMS ); ?>">
+	<table class="widefat pen-menu-table">
 		<thead>
 			<tr>
 				<th scope="col" class="pen-menu-table__show"><?php esc_html_e( 'Show', 'pen' ); ?></th>
@@ -691,8 +693,22 @@ function pen_render_menu_rows( $location, $items ) {
 			<?php endforeach; ?>
 		</tbody>
 	</table>
-	<template class="pen-menu-template"><?php pen_render_menu_row( $name, '__i__', array( 'label' => '', 'url' => '', 'new_tab' => false, 'show' => true ) ); ?></template>
+	<template class="pen-menu-template">
+	<?php
+	pen_render_menu_row(
+		$name,
+		'__i__',
+		array(
+			'label'   => '',
+			'url'     => '',
+			'new_tab' => false,
+			'show'    => true,
+		)
+	);
+	?>
+										</template>
 	<p><button type="button" class="button pen-menu-add"><?php esc_html_e( 'Add item', 'pen' ); ?></button></p>
+	</div>
 	<?php
 }
 
@@ -792,7 +808,7 @@ function pen_render_menus_tab() {
 					?>
 				</option>
 				<option value="theme" <?php selected( $menus[ 'source_' . $location ], 'theme' ); ?>><?php esc_html_e( 'The list below', 'pen' ); ?></option>
-				<option value="wordpress" <?php selected( $menus[ 'source_' . $location ], 'wordpress' ); ?>><?php esc_html_e( 'A WordPress menu (Appearance → Menus)', 'pen' ); ?></option>
+				<option value="<?php echo esc_attr( PEN_MENU_WORDPRESS ); ?>" <?php selected( $menus[ 'source_' . $location ], PEN_MENU_WORDPRESS ); ?>><?php esc_html_e( 'A WordPress menu (Appearance → Menus)', 'pen' ); ?></option>
 			</select>
 		</p>
 		<?php pen_render_menu_rows( $location, $menus[ 'items_' . $location ] ); ?>

@@ -9,16 +9,19 @@ if ( ! pen_show( 'testimonials' ) ) {
 	return;
 }
 
-$quotes = new WP_Query(
+$pen_quotes = new WP_Query(
 	array(
 		'post_type'      => 'pen_testimonial',
 		'posts_per_page' => 3,
-		'orderby'        => array( 'menu_order' => 'ASC', 'date' => 'DESC' ),
+		'orderby'        => array(
+			'menu_order' => 'ASC',
+			'date'       => 'DESC',
+		),
 		'no_found_rows'  => true,
 	)
 );
 
-if ( ! $quotes->have_posts() ) {
+if ( ! $pen_quotes->have_posts() ) {
 	return;
 }
 ?>
@@ -30,14 +33,15 @@ if ( ! $quotes->have_posts() ) {
 		</div>
 		<div class="pen-grid pen-grid--3">
 			<?php
-			while ( $quotes->have_posts() ) :
-				$quotes->the_post();
-				$rating   = max( 1, min( 5, (int) get_post_meta( get_the_ID(), '_pen_rating', true ) ?: 5 ) );
-				$course   = get_post_meta( get_the_ID(), '_pen_course', true );
-				$hometown = get_post_meta( get_the_ID(), '_pen_hometown', true );
+			while ( $pen_quotes->have_posts() ) :
+				$pen_quotes->the_post();
+				$pen_rating   = (int) get_post_meta( get_the_ID(), '_pen_rating', true );
+				$pen_rating   = $pen_rating ? max( 1, min( 5, $pen_rating ) ) : 5; // No rating saved: show five stars.
+				$pen_course   = get_post_meta( get_the_ID(), '_pen_course', true );
+				$pen_hometown = get_post_meta( get_the_ID(), '_pen_hometown', true );
 				?>
 				<figure class="pen-quote">
-					<div class="pen-quote__stars" role="img" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: rating */ __( '%d out of 5 stars', 'pen' ), $rating ) ); ?>"><?php echo esc_html( str_repeat( '★', $rating ) . str_repeat( '☆', 5 - $rating ) ); ?></div>
+					<div class="pen-quote__stars" role="img" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: rating */ __( '%d out of 5 stars', 'pen' ), $pen_rating ) ); ?>"><?php echo esc_html( str_repeat( '★', $pen_rating ) . str_repeat( '☆', 5 - $pen_rating ) ); ?></div>
 					<blockquote><?php echo wp_kses_post( wpautop( get_the_content() ) ); ?></blockquote>
 					<figcaption>
 						<?php if ( has_post_thumbnail() ) : ?>
@@ -45,7 +49,7 @@ if ( ! $quotes->have_posts() ) {
 						<?php endif; ?>
 						<span>
 							<span class="pen-quote__name"><?php the_title(); ?></span>
-							<span class="pen-quote__course"><?php echo esc_html( implode( ' · ', array_filter( array( $course, $hometown ) ) ) ); ?></span>
+							<span class="pen-quote__course"><?php echo esc_html( implode( ' · ', array_filter( array( $pen_course, $pen_hometown ) ) ) ); ?></span>
 						</span>
 					</figcaption>
 				</figure>

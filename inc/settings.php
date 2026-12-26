@@ -171,6 +171,12 @@ function pen_choice_fields() {
  * @return array
  */
 function pen_setting_defaults() {
+	// Built once per request: pen_setting() and pen_show() run dozens of times per page.
+	// The defaults are plain values (no translated text), so the cache is safe across locales.
+	static $cache = null;
+	if ( null !== $cache ) {
+		return $cache;
+	}
 	$defaults = array();
 	foreach ( pen_color_fields() as $key => $field ) {
 		$defaults[ $key ] = $field[1];
@@ -181,7 +187,8 @@ function pen_setting_defaults() {
 	foreach ( pen_id_fields() as $key => $label ) {
 		$defaults[ $key ] = '';
 	}
-	return apply_filters( 'pen_setting_defaults', $defaults );
+	$cache = apply_filters( 'pen_setting_defaults', $defaults );
+	return $cache;
 }
 
 /**

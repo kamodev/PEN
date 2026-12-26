@@ -31,7 +31,10 @@ function pen_register_content_types() {
 			),
 			'public'        => true,
 			'has_archive'   => 'classes',
-			'rewrite'       => array( 'slug' => 'classes', 'with_front' => false ),
+			'rewrite'       => array(
+				'slug'       => 'classes',
+				'with_front' => false,
+			),
 			'menu_icon'     => 'dashicons-calendar-alt',
 			'menu_position' => 5,
 			'show_in_rest'  => true,
@@ -52,7 +55,10 @@ function pen_register_content_types() {
 			'hierarchical'      => true,
 			'show_admin_column' => true,
 			'show_in_rest'      => true,
-			'rewrite'           => array( 'slug' => 'track', 'with_front' => false ),
+			'rewrite'           => array(
+				'slug'       => 'track',
+				'with_front' => false,
+			),
 		)
 	);
 
@@ -67,7 +73,10 @@ function pen_register_content_types() {
 			),
 			'public'        => true,
 			'has_archive'   => 'instructors',
-			'rewrite'       => array( 'slug' => 'instructors', 'with_front' => false ),
+			'rewrite'       => array(
+				'slug'       => 'instructors',
+				'with_front' => false,
+			),
 			'menu_icon'     => 'dashicons-id',
 			'menu_position' => 6,
 			'show_in_rest'  => true,

@@ -12,7 +12,15 @@
 		<a class="pen-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 			<?php
 			if ( has_custom_logo() ) {
-				echo wp_get_attachment_image( get_theme_mod( 'custom_logo' ), 'full', false, array( 'class' => 'custom-logo', 'alt' => get_bloginfo( 'name' ) ) );
+				echo wp_get_attachment_image(
+					get_theme_mod( 'custom_logo' ),
+					'full',
+					false,
+					array(
+						'class' => 'custom-logo',
+						'alt'   => get_bloginfo( 'name' ),
+					)
+				);
 			} else {
 				?>
 				<span class="pen-brand__mark" aria-hidden="true">PEN</span>

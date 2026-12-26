@@ -1,0 +1,34 @@
+{
+	"extends": "@wordpress/stylelint-config",
+	"rules": {
+		"rule-empty-line-before": null,
+		"at-rule-empty-line-before": null,
+		"comment-empty-line-before": null,
+		"selector-class-pattern": [
+			"^[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+			{
+				"message": "Use lowercase BEM class names (block__element--modifier)."
+			}
+		],
+		"selector-id-pattern": [
+			"^[a-z0-9]+([_-][a-z0-9]+)*$",
+			{
+				"message": "Use lowercase IDs."
+			}
+		],
+		"no-descending-specificity": null
+	},
+	"overrides": [
+		{
+			"files": [
+				"assets/css/woocommerce.css",
+				"assets/css/mailpoet.css",
+				"assets/css/amelia.css",
+				"assets/css/elementor.css"
+			],
+			"rules": {
+				"selector-class-pattern": null
+			}
+		}
+	]
+}

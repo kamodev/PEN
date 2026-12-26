@@ -47,38 +47,103 @@ function pen_default_meta_fields() {
 		'pen_course'      => array(
 			'title'  => __( 'Class Details', 'pen' ),
 			'fields' => array(
-				'_pen_start_date'   => array( 'label' => __( 'Start date', 'pen' ), 'type' => 'date' ),
-				'_pen_end_date'     => array( 'label' => __( 'End date (multi-day classes)', 'pen' ), 'type' => 'date' ),
-				'_pen_time'         => array( 'label' => __( 'Time', 'pen' ), 'type' => 'text', 'placeholder' => '8:00 AM – 5:00 PM' ),
-				'_pen_duration'     => array( 'label' => __( 'Duration', 'pen' ), 'type' => 'text', 'placeholder' => '8 hours' ),
-				'_pen_location'     => array( 'label' => __( 'Location', 'pen' ), 'type' => 'text', 'placeholder' => 'Range 2 – Sanford, NC' ),
-				'_pen_price'        => array( 'label' => __( 'Price', 'pen' ), 'type' => 'text', 'placeholder' => '$175' ),
-				'_pen_capacity'     => array( 'label' => __( 'Capacity', 'pen' ), 'type' => 'number' ),
-				'_pen_seats_left'   => array( 'label' => __( 'Seats left', 'pen' ), 'type' => 'number' ),
-				'_pen_level'        => array( 'label' => __( 'Skill level', 'pen' ), 'type' => 'select', 'options' => pen_levels() ),
-				'_pen_register_url' => array( 'label' => __( 'Registration URL (booking page, product or form)', 'pen' ), 'type' => 'url' ),
-				'_pen_bring'        => array( 'label' => __( 'What to bring (one item per line)', 'pen' ), 'type' => 'textarea' ),
-				'_pen_prereqs'      => array( 'label' => __( 'Prerequisites', 'pen' ), 'type' => 'textarea' ),
-				'_pen_instructors'  => array( 'label' => __( 'Instructors', 'pen' ), 'type' => 'instructors' ),
+				'_pen_start_date'   => array(
+					'label' => __( 'Start date', 'pen' ),
+					'type'  => 'date',
+				),
+				'_pen_end_date'     => array(
+					'label' => __( 'End date (multi-day classes)', 'pen' ),
+					'type'  => 'date',
+				),
+				'_pen_time'         => array(
+					'label'       => __( 'Time', 'pen' ),
+					'type'        => 'text',
+					'placeholder' => '8:00 AM – 5:00 PM',
+				),
+				'_pen_duration'     => array(
+					'label'       => __( 'Duration', 'pen' ),
+					'type'        => 'text',
+					'placeholder' => '8 hours',
+				),
+				'_pen_location'     => array(
+					'label'       => __( 'Location', 'pen' ),
+					'type'        => 'text',
+					'placeholder' => 'Range 2 – Sanford, NC',
+				),
+				'_pen_price'        => array(
+					'label'       => __( 'Price', 'pen' ),
+					'type'        => 'text',
+					'placeholder' => '$175',
+				),
+				'_pen_capacity'     => array(
+					'label' => __( 'Capacity', 'pen' ),
+					'type'  => 'number',
+				),
+				'_pen_seats_left'   => array(
+					'label' => __( 'Seats left', 'pen' ),
+					'type'  => 'number',
+				),
+				'_pen_level'        => array(
+					'label'   => __( 'Skill level', 'pen' ),
+					'type'    => 'select',
+					'options' => pen_levels(),
+				),
+				'_pen_register_url' => array(
+					'label' => __( 'Registration URL (booking page, product or form)', 'pen' ),
+					'type'  => 'url',
+				),
+				'_pen_bring'        => array(
+					'label' => __( 'What to bring (one item per line)', 'pen' ),
+					'type'  => 'textarea',
+				),
+				'_pen_prereqs'      => array(
+					'label' => __( 'Prerequisites', 'pen' ),
+					'type'  => 'textarea',
+				),
+				'_pen_instructors'  => array(
+					'label' => __( 'Instructors', 'pen' ),
+					'type'  => 'instructors',
+				),
 			),
 		),
 		'pen_instructor'  => array(
 			'title'  => __( 'Instructor Details', 'pen' ),
 			'fields' => array(
-				'_pen_role'        => array( 'label' => __( 'Role / title', 'pen' ), 'type' => 'text', 'placeholder' => 'Lead Medical Instructor' ),
-				'_pen_credentials' => array( 'label' => __( 'Credentials', 'pen' ), 'type' => 'text', 'placeholder' => 'NREMT-P · NRA Certified · USMC Veteran' ),
+				'_pen_role'        => array(
+					'label'       => __( 'Role / title', 'pen' ),
+					'type'        => 'text',
+					'placeholder' => 'Lead Medical Instructor',
+				),
+				'_pen_credentials' => array(
+					'label'       => __( 'Credentials', 'pen' ),
+					'type'        => 'text',
+					'placeholder' => 'NREMT-P · NRA Certified · USMC Veteran',
+				),
 			),
 		),
 		'pen_testimonial' => array(
 			'title'  => __( 'Testimonial Details', 'pen' ),
 			'fields' => array(
-				'_pen_rating'    => array(
+				'_pen_rating'   => array(
 					'label'   => __( 'Rating', 'pen' ),
 					'type'    => 'select',
-					'options' => array( '5' => '5', '4' => '4', '3' => '3', '2' => '2', '1' => '1' ),
+					'options' => array(
+						'5' => '5',
+						'4' => '4',
+						'3' => '3',
+						'2' => '2',
+						'1' => '1',
+					),
 				),
-				'_pen_course'    => array( 'label' => __( 'Class taken', 'pen' ), 'type' => 'text', 'placeholder' => 'Stop the Bleed' ),
-				'_pen_hometown'  => array( 'label' => __( 'Hometown', 'pen' ), 'type' => 'text' ),
+				'_pen_course'   => array(
+					'label'       => __( 'Class taken', 'pen' ),
+					'type'        => 'text',
+					'placeholder' => 'Stop the Bleed',
+				),
+				'_pen_hometown' => array(
+					'label' => __( 'Hometown', 'pen' ),
+					'type'  => 'text',
+				),
 			),
 		),
 	);
@@ -206,6 +271,9 @@ function pen_save_meta( $post_id, $post ) {
 	foreach ( $defs[ $post->post_type ]['fields'] as $key => $field ) {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per type below.
 		$raw = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : '';
+		if ( 'instructors' !== $field['type'] ) {
+			$raw = is_scalar( $raw ) ? (string) $raw : ''; // Only the instructor picker sends a list.
+		}
 
 		switch ( $field['type'] ) {
 			case 'date':

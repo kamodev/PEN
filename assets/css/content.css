@@ -9,7 +9,6 @@
    ========================================================================== */
 .pen-page-hero { background: var(--pen-dark); color: #fff; padding: clamp(48px, 7vw, 88px) 0; border-bottom: 4px solid var(--pen-accent); }
 .pen-page-hero h1 { margin: 0; }
-.pen-page-hero p:last-child { margin-bottom: 0; }
 .pen-page-hero p { margin: .75rem 0 0; color: rgba(255,255,255,.78); max-width: 720px; }
 .pen-breadcrumbs { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1rem; color: var(--pen-sand); }
 .pen-breadcrumbs a { color: var(--pen-sand); text-decoration: none; }

@@ -17,10 +17,8 @@
    selectors mirror WooCommerce's so the theme colors apply. */
 .woocommerce :is(a, button, input).button.alt.disabled,
 .woocommerce :is(a, button, input).button.alt.disabled:hover,
-.woocommerce :is(a, button, input).button.alt:disabled,
-.woocommerce :is(a, button, input).button.alt:disabled:hover,
-.woocommerce :is(a, button, input).button.alt:disabled[disabled],
-.woocommerce :is(a, button, input).button.alt:disabled[disabled]:hover {
+.woocommerce :is(button, input).button.alt:disabled,
+.woocommerce :is(button, input).button.alt:disabled:hover {
 	background-color: var(--pen-accent);
 	border-color: var(--pen-accent);
 	color: var(--pen-accent-ink);
@@ -101,9 +99,8 @@ p.demo_store {
 .woocommerce ul.products li.product .price,
 .woocommerce ul.products li.product .star-rating { margin-left: 1.1rem; margin-right: 1.1rem; }
 .woocommerce ul.products li.product .price { color: var(--pen-ink); font-weight: 700; font-size: 1.05rem; }
-.woocommerce ul.products li.product .button { margin: auto 1.1rem 0; align-self: flex-start; }
+.woocommerce ul.products li.product .button { margin: auto 1.1rem 0; align-self: flex-start; max-width: calc(100% - 2.2rem); white-space: normal; }
 .woocommerce ul.products li.product .added_to_cart { margin: .5rem 1.1rem 0; font-size: .85rem; }
-.woocommerce ul.products li.product .button { max-width: calc(100% - 2.2rem); white-space: normal; }
 
 /* Two-up grid on phones (WooCommerce's small-screen layout): keep a gap and fit the buttons. */
 @media (max-width: 768px) {
