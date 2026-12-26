@@ -7,6 +7,12 @@ A classic WordPress theme for **preparednesseducation.network**. It is built aro
 | Feature | Where it lives |
 | --- | --- |
 | Dismissible announcement bar | Customize → PEN Theme Options → Announcement Bar |
+| Spotlight strip below the header (one featured offer with a link) | Customize → Spotlight Strip |
+| Editable header navigation, footer "Explore" column, footer legal links and header button | Appearance → Theme Settings → Menus |
+| One "Find a Class" page for every Find a Class link (auto-detects an Amelia schedule page) | Theme Settings → Menus |
+| Show / hide switches for every header, homepage and footer element | Appearance → Theme Settings → Display |
+| Homepage sections: gift cards, why train with us, meet your instructor, podcast, private training, closing call to action | Customize → Home: … |
+| Footer contact column (email, phone, address) | Customize → Footer |
 | Sticky dark header with CTA button, search, mobile off-canvas menu | `header.php`, Customize → Header |
 | Cart and account icons (when WooCommerce is active) | `inc/woocommerce/template-functions.php` |
 | Full-bleed hero with two CTAs | Customize → Home: Hero |
@@ -34,13 +40,38 @@ A classic WordPress theme for **preparednesseducation.network**. It is built aro
 
 ## Theme Settings
 
-**Appearance → Theme Settings** has three tabs.
+**Appearance → Theme Settings** has five tabs.
 
 - **Layout & Sidebars** controls posts, pages, and the blog/archives/search separately. For each one, choose whether a sidebar shows and whether it sits on the left or right. Posts and archives use the *Post & Blog Sidebar* widget area. Pages use the *Page Sidebar* widget area. A sidebar only appears when its widget area has widgets. Each post and page also has a **Sidebar** box on its edit screen (Theme default / Show / No sidebar). The front page, classes, instructors, WooCommerce pages and the *Full Width* template keep their own layouts.
 - **Colors** sets 13 site colors: accent, accent hover, text on accent, secondary, muted accent, header and footer, dark panels, page background, cards, alternate sections, text, secondary text and borders. It includes four presets, a live preview and readability (contrast) checks. A blank color uses the default. The same colors can be edited in the Customizer with live preview.
+- **Menus** edits the header navigation, the footer "Explore" column and the footer legal links (show/hide, label, link, new tab, order), the header button, and the Find a Class page. See *Menus and Find a Class* below.
+- **Display** has a show/hide switch for every element, grouped into Header, Homepage and Footer. Content for each element is edited in the Customizer.
 - **Integrations** shows whether WooCommerce, FunnelKit, Elementor and Amelia are active (with install and activate links) and holds their settings. See *Plugin integrations* below.
 
 Settings are stored in the `pen_settings` option. Read a value with `pen_setting( 'color_accent' )`.
+
+## Menus and Find a Class
+
+**Theme Settings → Menus** manages four things:
+
+- **Find a Class page.** Every "Find a Class" link goes here: the header button, menu items, the hero, the training-track tiles, the announcement bar, the closing call to action, and any link set to the `find-a-class` keyword. *Automatic* finds the published page that shows your Amelia schedule (an Amelia events, catalog or booking shortcode) and falls back to the theme's own class list. Or pick any page.
+- **Header button.** Label and link. Leave the label empty for no button.
+- **Header navigation, footer "Explore" column and footer legal links.** Each one is a list with show/hide, label, link, open-in-new-tab and up/down/remove controls, or it can use a WordPress menu from Appearance → Menus instead. *Automatic* uses a WordPress menu when one is assigned to that location. In WordPress menus too, links to the theme's class list (or to `#find-a-class`) go to the Find a Class page.
+- **Link keywords.** Any link box (menus, buttons, Customizer links) accepts a keyword that follows the site: `find-a-class`, `home`, `classes`, `past-classes`, `instructors`, `blog`, `shop`, `cart`, `account`, `privacy`, `terms`, `refunds`. A menu item whose keyword doesn't apply on the site (for example `shop` without WooCommerce) is hidden.
+
+Menus are stored in the `pen_menus` option; read the Find a Class URL with `pen_find_class_url()`.
+
+## Display switches
+
+**Theme Settings → Display** turns elements on or off:
+
+| Area | Switches |
+| --- | --- |
+| Header | announcement bar, spotlight strip, navigation menu, search icon, account icon, cart icon, header button |
+| Homepage | hero banner, hero second button, hero gift card button, hero photo card, stats strip, training tracks, upcoming classes, gift cards, why train with us, mission, meet your instructor, instructor grid, podcast, private training, testimonials, featured gear, latest resources, newsletter, closing call to action |
+| Footer | about text, social icons, Explore column, Contact column, Stay Ready column, disclaimer, legal links, back-to-top button |
+
+Some sections also stay hidden until they have content: the hero photo card (needs a photo), the podcast section (needs a link) and the "Leave a review" link (needs a URL). The switches replace the older Customizer checkboxes, which still apply until the Display tab is saved.
 
 ## Plugin integrations
 
@@ -53,11 +84,13 @@ Each integration is optional. Its code only runs while its plugin is active.
 - **Styling.** Shop grid, product pages, notices, forms, cart, checkout (classic and block-based) and My Account follow the theme colors, fonts and knife-edge buttons (`assets/css/woocommerce.css`).
 - **Header icons.** Account and cart icons sit in the header, with a live cart count.
 - **Homepage gear section.** A featured gear grid appears on the front page.
+- **Affiliate products.** External/affiliate products never load a product page on this site. In shop grids, related products and the homepage gear grid, the image, title and button link straight to the partner store in a new tab, marked `rel="nofollow sponsored"`. Visiting the product page redirects to the partner store, while logged-in editors can still open it. Affiliate products are also left out of WordPress's XML sitemap.
 - **Distraction-free checkout.** Checkout uses a logo-only header with a "Secure checkout" label and a minimal footer (Integrations → Checkout page header).
 
 | File | Purpose |
 | --- | --- |
 | `woocommerce.php` | Loader; loads the rest only when WooCommerce is active |
+| `external-products.php` | Affiliate (external) products: link straight to the partner store, no product page |
 | `setup.php` | Theme support, image sizes, stylesheet, body class |
 | `hooks.php` | Content wrappers, breadcrumbs, related products and upsells, checkout header, template-override check |
 | `template-functions.php` | Header icons, cart count, front-page gear section |
@@ -126,6 +159,8 @@ With neither chosen, the band uses the Customizer's **Form action URL** (for Mai
 | `pen_style_parts` (filter) | Add or reorder stylesheet parts |
 | `pen_funnel_post_types`, `pen_amelia_shortcodes` (filters) | Adjust the FunnelKit and Amelia integrations |
 | `pen_newsletter_form_html` (filter) | Replace the newsletter band's form |
+| `pen_link_keywords`, `pen_keyword_url`, `pen_find_class_url`, `pen_schedule_shortcodes` (filters) | Add link keywords, change where they point, or how the Find a Class page is found |
+| `pen_display_groups` (filter) | Add or remove show/hide switches |
 | `pen_mailpoet_rate_limit` (filter) | Sign-ups allowed per IP address every 10 minutes (default 5; 0 turns the limit off) |
 
 ## Multisite

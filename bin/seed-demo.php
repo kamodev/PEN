@@ -203,62 +203,7 @@ update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home );
 update_option( 'page_for_posts', $blog );
 
-// Primary menu.
-$menu_name = 'Primary';
-$menu      = wp_get_nav_menu_object( $menu_name );
-if ( ! $menu ) {
-	$menu_id = wp_create_nav_menu( $menu_name );
-	$classes_item = wp_update_nav_menu_item(
-		$menu_id,
-		0,
-		array(
-			'menu-item-title'  => 'Classes',
-			'menu-item-url'    => get_post_type_archive_link( 'pen_course' ),
-			'menu-item-type'   => 'custom',
-			'menu-item-status' => 'publish',
-		)
-	);
-	foreach ( $tracks as $slug => $track ) {
-		$term = get_term_by( 'slug', $slug, 'pen_track' );
-		wp_update_nav_menu_item(
-			$menu_id,
-			0,
-			array(
-				'menu-item-title'     => $track[0],
-				'menu-item-object'    => 'pen_track',
-				'menu-item-object-id' => $term->term_id,
-				'menu-item-type'      => 'taxonomy',
-				'menu-item-parent-id' => $classes_item,
-				'menu-item-status'    => 'publish',
-			)
-		);
-	}
-	wp_update_nav_menu_item(
-		$menu_id,
-		0,
-		array(
-			'menu-item-title'  => 'Instructors',
-			'menu-item-url'    => get_post_type_archive_link( 'pen_instructor' ),
-			'menu-item-type'   => 'custom',
-			'menu-item-status' => 'publish',
-		)
-	);
-	foreach ( array( $blog, $about, $contact ) as $page_id ) {
-		wp_update_nav_menu_item(
-			$menu_id,
-			0,
-			array(
-				'menu-item-object'    => 'page',
-				'menu-item-object-id' => $page_id,
-				'menu-item-type'      => 'post_type',
-				'menu-item-status'    => 'publish',
-			)
-		);
-	}
-	$locations            = get_theme_mod( 'nav_menu_locations', array() );
-	$locations['primary'] = $menu_id;
-	set_theme_mod( 'nav_menu_locations', $locations );
-}
+// Menus: the theme's own menus (Appearance → Theme Settings → Menus) are used; no WordPress menu is created.
 
 // Sidebar widgets (block widgets) for the post/blog and page sidebars.
 $sidebars = get_option( 'sidebars_widgets', array() );
@@ -316,6 +261,25 @@ if ( class_exists( 'WooCommerce' ) ) {
 		$product->set_description( $p[3] . ' Chosen and tested by our instructors.' );
 		$product->save();
 	}
+
+	// An affiliate (external) product: it links straight to the partner store.
+	if ( ! get_posts( array( 'post_type' => 'product', 'title' => 'Portable Solar Generator', 'post_status' => 'any', 'fields' => 'ids' ) ) ) {
+		$affiliate = new WC_Product_External();
+		$affiliate->set_name( 'Portable Solar Generator' );
+		$affiliate->set_status( 'publish' );
+		$affiliate->set_regular_price( '499.00' );
+		$affiliate->set_product_url( 'https://example.com/partner/solar-generator' );
+		$affiliate->set_button_text( 'Buy from our partner' );
+		$affiliate->set_short_description( 'The backup power station our instructors recommend. Sold by our partner store.' );
+		$affiliate->save();
+	}
+}
+
+// Footer contact details (demo values; change them in Customize → PEN Theme Options → Footer).
+if ( ! get_theme_mod( 'pen_contact_email' ) ) {
+	set_theme_mod( 'pen_contact_email', 'info@preparednesseducation.network' );
+	set_theme_mod( 'pen_contact_phone', '(919) 555-0142' );
+	set_theme_mod( 'pen_contact_address', "Raleigh, NC" );
 }
 
 // Demo newsletter action so the form renders (replace with your provider's URL).

@@ -5,7 +5,7 @@
  * @package PEN
  */
 
-if ( ! pen_mod( 'pen_testimonials_enable' ) ) {
+if ( ! pen_show( 'testimonials' ) ) {
 	return;
 }
 
@@ -52,5 +52,11 @@ if ( ! $quotes->have_posts() ) {
 			<?php endwhile; ?>
 			<?php wp_reset_postdata(); ?>
 		</div>
+		<?php $pen_review_url = pen_link( pen_mod( 'pen_review_url' ) ); ?>
+		<?php if ( $pen_review_url && pen_mod( 'pen_review_text' ) ) : ?>
+			<div class="pen-section-foot">
+				<a class="pen-track__more" href="<?php echo esc_url( $pen_review_url ); ?>"><?php echo esc_html( pen_mod( 'pen_review_text' ) ); ?> &rarr;</a>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>

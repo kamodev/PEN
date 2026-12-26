@@ -15,7 +15,9 @@ if ( ! ( function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_
 }
 ?>
 
-<button type="button" class="pen-to-top" aria-label="<?php esc_attr_e( 'Back to top', 'pen' ); ?>"><?php pen_icon( 'up' ); ?></button>
+<?php if ( pen_show( 'back_to_top' ) ) : ?>
+	<button type="button" class="pen-to-top" aria-label="<?php esc_attr_e( 'Back to top', 'pen' ); ?>"><?php pen_icon( 'up' ); ?></button>
+<?php endif; ?>
 
 <?php wp_footer(); ?>
 </body>

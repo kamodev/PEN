@@ -12,6 +12,7 @@
  *   hooks.php              Layout wrappers, breadcrumbs, related products, checkout header.
  *   template-functions.php Header cart and account icons, cart count fragment, home gear section.
  *   template-parts/        Theme markup rendered through WooCommerce data (not overrides).
+ *   external-products.php  Affiliate products link straight to their store; no product page.
  *   funnelkit.php          FunnelKit funnel steps (loads even without WooCommerce,
  *                          since FunnelKit also builds lead funnels).
  *
@@ -33,3 +34,4 @@ if ( ! class_exists( 'WooCommerce' ) ) {
 require PEN_WC_DIR . '/setup.php';
 require PEN_WC_DIR . '/template-functions.php';
 require PEN_WC_DIR . '/hooks.php';
+require PEN_WC_DIR . '/external-products.php';

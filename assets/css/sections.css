@@ -82,3 +82,55 @@
 .pen-newsletter__status--invalid,
 .pen-newsletter__status--error { border-left-color: #ffb4a8; }
 .pen-hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ==========================================================================
+   Gift cards, Why train with us, Podcast, Private training, Closing CTA
+   ========================================================================== */
+.pen-section--field { background: color-mix(in srgb, var(--pen-surface-alt) 70%, var(--pen-olive) 6%); border-block: 1px solid var(--pen-border); }
+.pen-eyebrow--light { color: var(--pen-sand); }
+.pen-split__media--plain::after { display: none; }
+.pen-split--instructor .pen-split__media { max-width: 460px; width: 100%; justify-self: center; }
+.pen-private--text { max-width: 760px; }
+.pen-split--instructor .pen-split__media img,
+.pen-split--instructor .pen-split__media .pen-placeholder { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--pen-radius); }
+
+.pen-giftcard {
+	position: relative; display: flex; flex-direction: column; gap: 1rem; max-width: 440px; width: 100%; justify-self: center;
+	aspect-ratio: 1.6 / 1; padding: clamp(1.25rem, 3vw, 2rem); overflow: hidden;
+	background: linear-gradient(135deg, var(--pen-dark) 0%, var(--pen-dark-2) 55%, var(--pen-olive) 100%);
+	color: #fff; border-radius: 14px; box-shadow: 0 24px 50px rgba(0, 0, 0, .25); transform: rotate(-3deg);
+}
+.pen-giftcard::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; border: 18px solid var(--pen-accent); opacity: .35; }
+.pen-giftcard__top { display: flex; align-items: center; gap: .75rem; }
+.pen-giftcard__name { font-family: var(--pen-font-head); text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
+.pen-giftcard__label { margin-top: auto; font-family: var(--pen-font-head); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; text-transform: uppercase; line-height: 1; }
+.pen-giftcard__note { margin: 0; color: rgba(255, 255, 255, .75); font-size: .85rem; }
+@media (prefers-reduced-motion: no-preference) { .pen-giftcard { transition: transform .3s; } .pen-giftcard:hover { transform: rotate(0); } }
+
+.pen-why { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.pen-why__list { counter-reset: pen-why; list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.pen-why__list li { counter-increment: pen-why; position: relative; padding: 1rem 1.2rem 1rem 3.4rem; background: var(--pen-surface); border: 1px solid var(--pen-border); }
+.pen-why__list li::before {
+	content: counter(pen-why); position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+	display: grid; place-items: center; width: 1.7rem; height: 1.7rem; background: var(--pen-olive); color: #fff;
+	font-family: var(--pen-font-head); font-weight: 600;
+}
+.pen-why__callout { padding: 2rem; background: var(--pen-dark); color: #eceae3; border-top: 4px solid var(--pen-accent); }
+.pen-why__callout svg { width: 36px; height: 36px; color: var(--pen-accent); }
+.pen-why__callout h3 { margin: .75rem 0 .5rem; font-size: 1.5rem; }
+.pen-why__callout p { margin: 0; color: rgba(255, 255, 255, .8); }
+@media (max-width: 860px) { .pen-why { grid-template-columns: minmax(0, 1fr); } }
+
+.pen-podcast__links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
+.pen-podcast__link {
+	display: flex; align-items: center; gap: .9rem; padding: 1.1rem 1.25rem;
+	background: var(--pen-dark-2); color: #fff; border: 1px solid rgba(255, 255, 255, .12); text-decoration: none; transition: border-color .15s, transform .15s;
+}
+.pen-podcast__link:hover { border-color: var(--pen-accent); color: #fff; transform: translateY(-2px); }
+.pen-podcast__link svg { flex: 0 0 28px; width: 28px; height: 28px; color: var(--pen-accent); }
+.pen-podcast__link strong { display: block; font-family: var(--pen-font-head); text-transform: uppercase; letter-spacing: .06em; }
+.pen-podcast__link small { color: var(--pen-sand); }
+
+.pen-closing { text-align: center; }
+.pen-closing p { max-width: 620px; margin: 0 auto 1.75rem; color: var(--pen-ink-soft); font-size: 1.1rem; }
+.pen-closing__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }

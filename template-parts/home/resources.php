@@ -5,7 +5,7 @@
  * @package PEN
  */
 
-if ( ! pen_mod( 'pen_resources_enable' ) ) {
+if ( ! pen_show( 'resources' ) ) {
 	return;
 }
 

@@ -5,6 +5,10 @@
  * @package PEN
  */
 
+if ( ! pen_show( 'mission' ) ) {
+	return;
+}
+
 $points = array_filter( array_map( 'trim', explode( "\n", (string) pen_mod( 'pen_mission_points' ) ) ) );
 $image  = pen_mod( 'pen_mission_image' );
 ?>

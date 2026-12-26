@@ -22,15 +22,19 @@ function pen_cart_count() {
  */
 function pen_wc_header_icons() {
 	?>
-	<a class="pen-icon-link" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">
-		<span class="screen-reader-text"><?php esc_html_e( 'My account', 'pen' ); ?></span>
-		<?php pen_icon( 'user' ); ?>
-	</a>
-	<a class="pen-icon-link" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
-		<span class="screen-reader-text"><?php esc_html_e( 'Cart', 'pen' ); ?></span>
-		<?php pen_icon( 'cart' ); ?>
-		<?php pen_cart_count(); ?>
-	</a>
+	<?php if ( pen_show( 'account' ) ) : ?>
+		<a class="pen-icon-link" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">
+			<span class="screen-reader-text"><?php esc_html_e( 'My account', 'pen' ); ?></span>
+			<?php pen_icon( 'user' ); ?>
+		</a>
+	<?php endif; ?>
+	<?php if ( pen_show( 'cart' ) ) : ?>
+		<a class="pen-icon-link" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
+			<span class="screen-reader-text"><?php esc_html_e( 'Cart', 'pen' ); ?></span>
+			<?php pen_icon( 'cart' ); ?>
+			<?php pen_cart_count(); ?>
+		</a>
+	<?php endif; ?>
 	<?php
 }
 add_action( 'pen_header_actions', 'pen_wc_header_icons' );
@@ -66,7 +70,7 @@ add_filter( 'pen_front_page_sections', 'pen_wc_home_sections' );
  * Render the front-page gear section.
  */
 function pen_wc_home_section() {
-	if ( pen_mod( 'pen_shop_enable' ) ) {
+	if ( pen_show( 'shop' ) ) {
 		load_template( PEN_WC_DIR . '/template-parts/home-shop.php', false );
 	}
 }

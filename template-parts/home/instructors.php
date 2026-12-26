@@ -5,7 +5,7 @@
  * @package PEN
  */
 
-if ( ! pen_mod( 'pen_instructors_enable' ) ) {
+if ( ! pen_show( 'instructors' ) ) {
 	return;
 }
 

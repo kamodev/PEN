@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PEN_VERSION', '1.3.0' );
+define( 'PEN_VERSION', '1.4.0' );
 define( 'PEN_DIR', get_template_directory() );
 define( 'PEN_URI', get_template_directory_uri() );
 
@@ -17,6 +17,9 @@ require PEN_DIR . '/inc/icons.php';
 require PEN_DIR . '/inc/post-types.php';
 require PEN_DIR . '/inc/meta-boxes.php';
 require PEN_DIR . '/inc/settings.php';
+require PEN_DIR . '/inc/display.php';
+require PEN_DIR . '/inc/links.php';
+require PEN_DIR . '/inc/menus.php';
 require PEN_DIR . '/inc/layout.php';
 require PEN_DIR . '/inc/customizer.php';
 require PEN_DIR . '/inc/template-tags.php';
@@ -66,6 +69,7 @@ function pen_setup() {
 	register_nav_menus(
 		array(
 			'primary' => __( 'Primary Menu', 'pen' ),
+			'explore' => __( 'Footer Explore Menu', 'pen' ),
 			'footer'  => __( 'Footer Legal Menu', 'pen' ),
 		)
 	);

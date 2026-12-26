@@ -5,6 +5,10 @@
  * @package PEN
  */
 
+if ( ! pen_show( 'newsletter' ) ) {
+	return;
+}
+
 $image = pen_mod( 'pen_news_image' );
 ?>
 <section class="pen-section pen-cta-band" id="newsletter"<?php echo $image ? ' style="background-image:url(' . esc_url( $image ) . ')"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
